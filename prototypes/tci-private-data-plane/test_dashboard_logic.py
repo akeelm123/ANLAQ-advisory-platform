@@ -18,15 +18,15 @@ class DashboardTests(unittest.TestCase):
         self.assertIsNone(self.a.calculate({}, {})["draftScore"])
     def test_no_evidence_plan_not_failure(self):
         r=self.a.calculate({},{});self.assertIsNone(r["draftScore"])
-        self.assertEqual(len(r["actionPlan"]),14)
-        self.assertEqual({a["horizon"] for a in r["actionPlan"]},{30,180})
+        self.assertEqual(len(r["actionPlan"]),28)
+        self.assertEqual({a["horizon"] for a in r["actionPlan"]},{30})
         self.assertTrue(all(a["type"]!="Remediation / improvement" for a in r["actionPlan"]))
         self.assertTrue(all(a["criteria"] and a["owner"] for a in r["actionPlan"]))
     def test_reviewed_weak_plan_and_candidate_caution(self):
         c=self.reg["criteria"][0];q=c["id"];self.a.add("mock.txt",(c["criterion"]+" "+c["question"]+" "+c["minimum"]).encode())
         answer={q:"Fictional answer"};self.a.record_proposals({q:{"score":2}},answer)
-        r=self.a.calculate({},answer);conditional=next(a for a in r["actionPlan"] if a["horizon"]==90);self.assertEqual(conditional["type"],"Conditional improvement");self.assertIn("if independently verified",conditional["action"])
-        self.assertTrue(any("tentative lower anchors" in a["action"] for a in r["actionPlan"]))
+        r=self.a.calculate({},answer);conditional=next(a for a in r["actionPlan"] if a["horizon"]==90);self.assertEqual(conditional["type"],"Conditional improvement");self.assertIn("if independently verified",conditional["action"].lower())
+        self.assertTrue(any(a["type"]=="Conditional improvement" for a in r["actionPlan"]))
         row={q:{"score":2,"sourceIds":["1"],"rationale":"Reviewed fictional deficiency","confirmed":True,"conflict":False,"operating":False}}
         r=self.a.calculate(row,answer);a=next(a for a in r["actionPlan"] if a["horizon"]==90)
         self.assertEqual(a["criteria"],[q]);self.assertEqual(a["priority"],"High");self.assertEqual(a["owner"],c["stakeholder"])
@@ -38,7 +38,7 @@ class DashboardTests(unittest.TestCase):
         rows={c["id"]:{"score":3,"sourceIds":["1"],"rationale":"Fictional reviewed example","confirmed":True,"conflict":False,"operating":False} for c in self.reg["criteria"]}
         r=self.a.calculate(rows,answers);self.assertEqual(r["draftScore"],3)
         self.assertTrue(all(x["score"]==3 for x in r["personaScores"].values()))
-        self.assertEqual(len([x for x in r["actionPlan"] if x["horizon"]==90]),7)
+        self.assertEqual(len([x for x in r["actionPlan"] if x["horizon"]==90]),28)
     def test_fictional_example_no_overwrite_and_snapshot_source_binding(self):
         from serve import HERE
         fixture=json.loads((HERE/"narrative-fixtures.json").read_text())["fixtures"]
@@ -67,4 +67,4 @@ class DashboardTests(unittest.TestCase):
         self.assertIsNone(r["Q13"]["score"]);self.assertEqual(r["Q13"]["status"],"conflict_review_required")
         self.a.record_proposals(r,{"Q13":"Q2 weekly active usage was 80% of the same eligible population."})
         plan=self.a.calculate({},{"Q13":"Q2 weekly active usage was 80% of the same eligible population."})["actionPlan"]
-        self.assertTrue(any("potential interview/document discrepancies" in x["action"] for x in plan))
+        self.assertTrue(any("Compare the conflicting values" in x["action"] for x in plan))

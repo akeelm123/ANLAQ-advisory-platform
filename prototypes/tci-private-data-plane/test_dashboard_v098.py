@@ -46,6 +46,6 @@ class DashboardV098Tests(unittest.TestCase):
         self.a.record_proposals({"Q13":{"score":None,"status":"conflict_review_required"}},answers)
         r=self.a.calculate({},answers);plan=r["actionPlan"]
         self.assertEqual(plan[0]["dimension"],"People & Culture")
-        self.assertEqual(plan[0]["weightedScope"],10);self.assertIn("possible evidence discrepancies",plan[0]["priorityReason"]);self.assertTrue(plan[0]["dependency"])
+        self.assertEqual(plan[0]["weightedScope"],next(c["criterionWeight"] for c in self.a.criteria if c["id"]=="Q13")/10);self.assertIn("possible evidence discrepancy",plan[0]["priorityReason"]);self.assertTrue(plan[0]["dependency"])
         self.assertAlmostEqual(sum(a["weightedScope"] for a in plan if a["horizon"]==30),100)
         self.assertTrue(r["productionLocked"])

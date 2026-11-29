@@ -1,2 +1,2 @@
-# Release note — v0.9.8 UAT candidate
-Larger bounded dashboard intake, batch progress and independent per-file outcomes, improved content-based document category suggestions, conservative documentary discrepancy/sustained operating-evidence checks, weighted-scope action prioritisation, traceable CSV and standalone printable action plan. See V098-UAT-RELEASE.md. Fictional UAT only; delegated engineering acceptance, no real data, public deployment or production scoring.
+# Release note — v0.9.9 UAT candidate
+Criterion-specific practical action plan replacing generic response bank commentary: 28-question playbook, separate editable task IDs, concrete outputs and acceptance measures, specific role and assessment rationale, prioritisation, filtering, focused CSV/PDF reporting. Scoring methodology unchanged. Fictional UAT only.

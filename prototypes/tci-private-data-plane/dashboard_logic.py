@@ -5,6 +5,7 @@ from simple_scoring import SimpleAssessment
 from scoring import weighted_dimensions
 from dashboard_parser import parse_dashboard_document,MAX_DASHBOARD_FILE
 from dashboard_classification import suggest_categories,build_index
+from action_playbook import PLAYBOOK
 
 class DashboardAssessment(SimpleAssessment):
     MAX_FILES=64
@@ -14,7 +15,7 @@ class DashboardAssessment(SimpleAssessment):
     def __init__(self,reg,spec):
         super().__init__(reg,spec)
         self.category_index=build_index(self.catalogue,self.rules)
-        self.raw_files={};self.workspace={"answers":{},"reviews":{},"edits":{},"title":"Executive Confidence Snapshot","persona":"Canonical TCI","target":None};self.snapshots=[]
+        self.raw_files={};self.workspace={"answers":{},"reviews":{},"edits":{},"title":"Executive Confidence Snapshot","persona":"Canonical TCI","target":None};self.snapshots=[];self.legacy_plan_edits={}
         self.lenses={name:{r[0]:float(Decimal(str(r[i]))*100) for r in reg["personaWeights"]} for i,name in enumerate(["Board","CIO","Chief Platform Officer","Transformation Office"],1)}
         if any(sum(v.values())!=100 for v in self.lenses.values()):raise ValueError("Invalid persona weights")
     def metadata(self):
@@ -53,7 +54,7 @@ class DashboardAssessment(SimpleAssessment):
             if isinstance(refs,list) and refs and len(set(refs))==len(refs) and all(isinstance(i,str) and i.isdigit() and 1<=int(i)<=len(byid[q]["sources"]) for i in refs):eligible[q]=row
         r=super().calculate(eligible,interviews)
         for criterion in r["criterionResults"]:
-            q=criterion["id"];criterion["proposalStatus"]=self.proposals.get(q,{}).get("status") if self.proposals.get(q,{}).get("answer")==interviews.get(q) else None;criterion["sourceRefs"]=self.proposals.get(q,{}).get("sourceRefs",[]) if criterion["proposalStatus"] else []
+            q=criterion["id"];criterion["finding"]=eligible[q].get("rationale","")[:500] if criterion["reviewedScore"] is not None else (self.proposals.get(q,{}).get("rationale","")[:500] if self.proposals.get(q,{}).get("answer")==interviews.get(q) else "");criterion["proposalStatus"]=self.proposals.get(q,{}).get("status") if self.proposals.get(q,{}).get("answer")==interviews.get(q) else None;criterion["sourceRefs"]=self.proposals.get(q,{}).get("sourceRefs",[]) if criterion["proposalStatus"] else []
             if criterion["reviewedScore"] is not None:
                 refs=[byid[q]["sources"][int(i)-1] for i in eligible[q]["sourceIds"]];criterion["sourceRefs"]=[{"digest":s["digest"],"locator":s["locator"],"quoteSha256":hashlib.sha256(s["quote"].encode()).hexdigest()} for s in refs]
         r["personaScores"]={}
@@ -78,7 +79,7 @@ class DashboardAssessment(SimpleAssessment):
         if digest not in self.raw_files or hashlib.sha256(self.raw_files[digest]).hexdigest()!=digest:raise ValueError("Unknown or changed source")
         return {"digest":digest,"name":self.files[digest]["meta"]["name"],"segments":self.files[digest]["segments"]}
     def workspace_view(self):
-        return {**self.workspace,"snapshots":[{k:s[k] for k in ("id","title","date","lens","score","status")} for s in self.snapshots]}
+        return {**self.workspace,"legacyPlanEditCount":len(self.legacy_plan_edits),"snapshots":[{k:s[k] for k in ("id","title","date","lens","score","status")} for s in self.snapshots]}
     def save_workspace(self,data):
         if not isinstance(data,dict) or not {"answers","reviews","edits","title","persona"}<=set(data) or not set(data)<={"answers","reviews","edits","title","persona","target"}:raise ValueError("Invalid workspace")
         data={**data,"target":data.get("target")};target=data["target"]
@@ -119,7 +120,7 @@ class DashboardAssessment(SimpleAssessment):
             if snap["id"]==id:return json.loads(json.dumps(snap))
         raise ValueError("Unknown saved snapshot")
     def export_state(self):
-        return {"format":1,"documents":[{"digest":d,"name":self.files[d]["meta"]["name"],"raw":base64.b64encode(raw).decode(),"requests":self.files[d]["meta"].get("declaredRequests",[])} for d,raw in self.raw_files.items()],"workspace":self.workspace,"proposals":self.proposals,"snapshots":self.snapshots}
+        return {"format":1,"documents":[{"digest":d,"name":self.files[d]["meta"]["name"],"raw":base64.b64encode(raw).decode(),"requests":self.files[d]["meta"].get("declaredRequests",[])} for d,raw in self.raw_files.items()],"workspace":self.workspace,"proposals":self.proposals,"snapshots":self.snapshots,"legacyPlanEdits":self.legacy_plan_edits}
     def restore_state(self,state):
         if state.get("format")!=1 or self.files:raise ValueError("Invalid or nonempty workspace restore")
         for f in state["documents"]:
@@ -127,52 +128,33 @@ class DashboardAssessment(SimpleAssessment):
             if hashlib.sha256(raw).hexdigest()!=f["digest"]:raise ValueError("Source digest mismatch")
             self.add(f["name"],raw)
             for req in f["requests"]:self.add(f["name"],raw,req)
-        self.proposals=state["proposals"];self.save_workspace(state["workspace"]);self.snapshots=state["snapshots"]
+        self.proposals=state["proposals"];w=state["workspace"];self.legacy_plan_edits=dict(state.get("legacyPlanEdits",{}));valid={a["id"] for a in self.calculate(w["reviews"],w["answers"])["actionPlan"]};self.legacy_plan_edits.update({k:v for k,v in w["edits"].items() if k not in valid});self.save_workspace({**w,"edits":{k:v for k,v in w["edits"].items() if k in valid}});self.snapshots=state["snapshots"]
     def plan(self,results):
+        """One editable action per criterion/horizon; no generic response-bank advice."""
         byid={r["id"]:r for r in results};actions=[]
-        for d in self.weights:
-            group=[c for c in self.criteria if c["dimension"]==d]
-            gaps=[];weak=[];tentative=[];strong=[]
-            for c in group:
-                q=c["id"];r=byid[q];reviewed=r["reviewedScore"];candidate=r["candidateScore"]
-                if reviewed is not None:
-                    if reviewed<=2:weak.append((c,reviewed))
-                    elif reviewed==3:weak.append((c,reviewed))
-                    else:strong.append((c,reviewed))
-                else:
-                    gaps.append(c)
-                    if candidate is not None and candidate<=3:tentative.append((c,candidate))
-            if gaps:
-                gaps.sort(key=lambda c:(byid[c["id"]].get("proposalStatus")!="conflict_review_required",-c["criterionWeight"]));ids=[c["id"] for c in gaps]; requests=list(dict.fromkeys(k for c in gaps for k in self.rules[c["id"]]["primary"]))
-                titles=[self.catalogue[k]["title"] for k in requests if k in self.catalogue]
-                desc="Obtain or verify the primary documents and stakeholder responses for "+", ".join(c["criterion"] for c in gaps)+". Recommended sources: "+"; ".join(titles)+". Resolve material contradictions and review exact citations before confirming scores."
-                if tentative:desc+=" Investigate tentative lower anchors for "+", ".join(c["criterion"] for c,s in tentative)+"; these are not confirmed deficiencies."
-                discrepancies=[c["criterion"] for c in gaps if byid[c["id"]].get("proposalStatus")=="conflict_review_required"]
-                if discrepancies:desc+=" Check measurement basis and potential interview/document discrepancies or documentary conflicts for "+", ".join(discrepancies)+"."
-                operating=[c["criterion"] for c in gaps if byid[c["id"]].get("proposalStatus")=="operating_evidence_review_required"]
-                if operating:desc+=" Obtain comparable operating evidence across periods for "+", ".join(operating)+"."
-                actions.append({"id":d+"-30","horizon":30,"dimension":d,"type":"Evidence verification","priority":"Review first","owner":gaps[0]["stakeholder"],"criteria":ids,"requests":requests,"action":desc,"success":f"{len(gaps)} of {len(gaps)} listed criteria have current evidence and interview context reviewed, with a documented disposition, owner and follow-up for each.","basis":"Unreviewed / incomplete criteria","status":"Proposed"})
-            if weak or tentative:
-                weak.sort(key=lambda x:(x[1],-x[0]["criterionWeight"]));tentative.sort(key=lambda x:(x[1],-x[0]["criterionWeight"]))
-                combined=weak+tentative;ids=[c["id"] for c,s in combined];details=[]
-                for c,s in weak:
-                    anchor=next(a for a in self.anchors[c["id"]] if a[1]==s)
-                    details.append(c["criterion"]+" ("+str(s)+"/5): "+anchor[6]+" "+self.rules[c["id"]]["followUp"])
-                for c,s in tentative:
-                    anchor=next(a for a in self.anchors[c["id"]] if a[1]==s)
-                    details.append(c["criterion"]+" (unreviewed candidate "+str(s)+"/5): if independently verified, "+anchor[6]+" "+self.rules[c["id"]]["followUp"])
-                both=bool(weak and tentative)
-                basis="Reviewed fictional anchors plus conditional AI candidates" if both else "Reviewed fictional performance anchors; subject to independent acceptance" if weak else "Conditional unreviewed AI anchor; do not treat as confirmed deficiency"
-                actions.append({"id":d+"-90","horizon":90,"dimension":d,"type":"Remediation / improvement" if weak else "Conditional improvement","priority":"High" if weak and weak[0][1]<=2 else "Medium" if weak else "Review first","owner":combined[0][0]["stakeholder"],"criteria":ids,"requests":list(dict.fromkeys(k for c,s in combined for k in self.rules[c["id"]]["primary"])),"action":"; ".join(details),"success":f"For all {len(combined)} listed criteria, confirm the baseline, agree a measurable improvement outcome, attach updated evidence and record residual gaps; conditional actions start only after verification.","basis":basis,"status":"Proposed"})
-            if weak or gaps or strong:
-                actions.append({"id":d+"-180","horizon":180,"dimension":d,"type":"Reassessment","priority":"Follow-up","owner":group[0]["stakeholder"],"criteria":[c["id"] for c in group],"requests":[],"action":"Reassess "+d+" against the same four criteria and comparable measurement basis; verify closure of agreed actions and sustained operating evidence. If no approved baseline exists, establish one first.","success":"Four of four dimension criteria reassessed on the same basis, with independently reviewed follow-up evidence and action closure or escalation.","basis":"Proposed follow-up, not an approved commitment","status":"Proposed"})
-        weights=self.weights;criteria={c["id"]:c for c in self.criteria}
-        for a in actions:
-            share=sum(Decimal(str(weights[criteria[q]["dimension"]]))*Decimal(str(criteria[q]["criterionWeight"]))/100 for q in a["criteria"])
-            a["weightedScope"]=float(share)
-            conflicts=sum(byid[q].get("proposalStatus")=="conflict_review_required" for q in a["criteria"])
-            a["priorityReason"]=f"{float(share):.2f}% of canonical criterion weight in scope"+(f"; {conflicts} possible evidence discrepancies to review first" if conflicts else "")
-            a["dependency"]="Resolve evidence and interview gaps first" if a["horizon"]==90 else "Establish reviewed baseline and agreed improvement actions" if a["horizon"]==180 else "Confirm source relevance and responsible role"
-            a["evidenceLinks"]=[{"criterion":q,**ref} for q in a["criteria"] for ref in byid[q].get("sourceRefs",[])][:20]
-        return sorted(actions,key=lambda a:(a["horizon"],0 if a["horizon"]==30 and any(byid[q].get("proposalStatus")=="conflict_review_required" for q in a["criteria"]) else 1,{"High":0,"Medium":1,"Review first":2,"Follow-up":3}[a["priority"]],-a["weightedScope"],a["dimension"]))
-
+        if set(PLAYBOOK)!=set(byid):raise ValueError("Action playbook does not cover all criteria")
+        for c in self.criteria:
+            q=c["id"];r=byid[q];reviewed=r["reviewedScore"];candidate=r["candidateScore"];score=reviewed if reviewed is not None else candidate
+            verify_task,verify_output,repair,strengthen,improve_output,reassess,reassess_output=PLAYBOOK[q]
+            conflict=r.get("proposalStatus")=="conflict_review_required";operating=r.get("proposalStatus")=="operating_evidence_review_required"
+            share=float(Decimal(str(self.weights[c["dimension"]]))*Decimal(str(c["criterionWeight"]))/100)
+            refs=[{"criterion":q,**ref} for ref in r.get("sourceRefs",[])][:5]
+            finding=r.get("finding","")
+            score_basis=f"Assessor-reviewed fictional anchor {reviewed}/5; independent acceptance pending" if reviewed is not None else f"Unreviewed AI candidate {candidate}/5; not a confirmed deficiency" if candidate is not None else "No verified criterion anchor; do not infer poor performance"
+            def add(horizon,kind,priority,task,output,dependency):
+                reason=f"{share:.2f}% of canonical criterion weight in scope"
+                if conflict:reason+="; possible evidence discrepancy to review first"
+                actions.append({"id":q+"-"+str(horizon),"horizon":horizon,"dimension":c["dimension"],"criterion":c["criterion"],"question":c["question"],"title":q+" · "+c["criterion"],"type":kind,"priority":priority,"owner":c["stakeholder"],"criteria":[q],"requests":list(self.rules[q]["primary"]),"action":task,"success":output,"basis":score_basis,"finding":finding,"status":"Proposed","weightedScope":share,"priorityReason":reason,"dependency":dependency,"evidenceLinks":refs,"assessedScore":score})
+            if reviewed is None or reviewed<=2:
+                task=verify_task
+                if conflict:task+=" Compare the conflicting values, definitions, periods and populations with their source owners; record a reconciled basis or leave the finding unresolved."
+                elif operating:task+=" Obtain measured operating results across comparable periods before considering a higher anchor."
+                if not r.get("interviewCaptured"):task+=" Ask the accountable role the linked assessment question and record the answer."
+                add(30,"Evidence reconciliation" if conflict else "Baseline and evidence verification","Review first" if reviewed is None else "High",task,verify_output,"Confirm the responsible role and source basis.")
+            if score is not None and score<=3:
+                task=repair if score<=2 else strengthen
+                if reviewed is None:task="If independently verified, "+task[0].lower()+task[1:]
+                add(90,"Remediation / improvement" if reviewed is not None else "Conditional improvement","High" if reviewed is not None and score<=2 else "Medium" if reviewed is not None else "Review first",task,improve_output,"Obtain a reviewed baseline and owner agreement; conditional improvements begin only after independent verification.")
+            if score is not None:
+                add(180,"Sustain / reassess" if score>=4 else "Reassess outcome","Follow-up",reassess,reassess_output,"Agreed baseline and actions; compare like-for-like evidence, with independent review.")
+        return sorted(actions,key=lambda a:(a["horizon"],0 if a["horizon"]==30 and byid[a["criteria"][0]].get("proposalStatus")=="conflict_review_required" else 1,{"High":0,"Medium":1,"Review first":2,"Follow-up":3}[a["priority"]],-a["weightedScope"],a["id"]))

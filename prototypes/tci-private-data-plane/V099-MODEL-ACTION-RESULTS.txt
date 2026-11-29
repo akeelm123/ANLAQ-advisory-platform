@@ -1,0 +1,1 @@
+PASS: actual local model generated model_candidate anchor 3 ; criterion-specific task horizons: [30, 90, 180] ; linked question, finding and deliverable preserved.
