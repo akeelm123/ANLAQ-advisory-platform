@@ -15,7 +15,7 @@ class DashboardAssessment(SimpleAssessment):
     def __init__(self,reg,spec):
         super().__init__(reg,spec)
         self.category_index=build_index(self.catalogue,self.rules)
-        self.raw_files={};self.workspace={"answers":{},"reviews":{},"edits":{},"title":"Executive Confidence Snapshot","persona":"Canonical TCI","target":None};self.snapshots=[];self.legacy_plan_edits={}
+        self.raw_files={};self.workspace={"answers":{},"reviews":{},"edits":{},"title":"Executive Confidence Snapshot","persona":"Canonical TCI","target":None,"evidenceViewed":[]};self.snapshots=[];self.legacy_plan_edits={}
         self.lenses={name:{r[0]:float(Decimal(str(r[i]))*100) for r in reg["personaWeights"]} for i,name in enumerate(["Board","CIO","Chief Platform Officer","Transformation Office"],1)}
         if any(sum(v.values())!=100 for v in self.lenses.values()):raise ValueError("Invalid persona weights")
     def metadata(self):
@@ -42,7 +42,16 @@ class DashboardAssessment(SimpleAssessment):
     def analyze(self):
         r=super().analyze()
         declared={k for f in r["files"] for k in f.get("declaredRequests",[])}
-        r["guide"]=[{"id":e["id"],"declared":e["id"] in declared} for e in self.catalogue.values()]
+        suggested={k["id"] for f in r["files"] for k in f.get("suggestedRequests",[])}
+        r["guide"]=[{"id":e["id"],"declared":e["id"] in declared,"candidate":e["id"] in suggested} for e in self.catalogue.values()]
+        byid={c["id"]:c for c in self.criteria}
+        mapped={f["digest"]:[] for f in r["files"]}
+        for row in r["criteria"]:
+            q=row["id"];c=byid[q]
+            for digest in {s["digest"] for s in row["sources"]}:
+                mapped[digest].append({"id":q,"criterion":c["criterion"],"dimension":c["dimension"]})
+        for f in r["files"]:
+            f["alignments"]=mapped[f["digest"]];f["dimensions"]=list(dict.fromkeys(x["dimension"] for x in f["alignments"]))
         return r
     def calculate(self,rows,interviews):
         if not isinstance(rows,dict):raise ValueError("Invalid review")
@@ -70,7 +79,7 @@ class DashboardAssessment(SimpleAssessment):
         for f in fixtures:
             q=f["criterionId"]
             if q in seen:continue
-            seen.add(q);self.add(f["filename"],f["text"].encode(),f["requestId"])
+            seen.add(q);self.add(f["filename"],f["text"].encode())
         if len(seen)!=28:raise ValueError("Incomplete fictional example")
         self.workspace["answers"]={q:"Fictional sample response: assess the supplied documentary record; no additional independent corroboration is provided." for q in seen}
         self.workspace["title"]="Fictional narrative UAT example"
@@ -81,8 +90,10 @@ class DashboardAssessment(SimpleAssessment):
     def workspace_view(self):
         return {**self.workspace,"legacyPlanEditCount":len(self.legacy_plan_edits),"snapshots":[{k:s[k] for k in ("id","title","date","lens","score","status")} for s in self.snapshots]}
     def save_workspace(self,data):
-        if not isinstance(data,dict) or not {"answers","reviews","edits","title","persona"}<=set(data) or not set(data)<={"answers","reviews","edits","title","persona","target"}:raise ValueError("Invalid workspace")
-        data={**data,"target":data.get("target")};target=data["target"]
+        if not isinstance(data,dict) or not {"answers","reviews","edits","title","persona"}<=set(data) or not set(data)<={"answers","reviews","edits","title","persona","target","evidenceViewed"}:raise ValueError("Invalid workspace")
+        data={**data,"target":data.get("target"),"evidenceViewed":data.get("evidenceViewed",[])};target=data["target"]
+        viewed=data["evidenceViewed"]
+        if not isinstance(viewed,list) or len(viewed)>self.MAX_FILES or any(not isinstance(x,str) or x not in self.raw_files for x in viewed) or len(set(viewed))!=len(viewed):raise ValueError("Invalid evidence browsing state")
         if target is not None and (type(target) is not int or target not in range(1,6)):raise ValueError("Invalid optional target")
         answers,reviews,edits=data["answers"],data["reviews"],data["edits"]
         ids={c["id"] for c in self.criteria}

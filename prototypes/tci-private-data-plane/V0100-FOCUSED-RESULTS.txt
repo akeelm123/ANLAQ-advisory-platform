@@ -1,0 +1,26 @@
+test_unrelated_document_retained_without_forced_alignment (test_evidence_wizard.EvidenceWizardTests.test_unrelated_document_retained_without_forced_alignment) ... ok
+test_untagged_full_fixture_mapping (test_evidence_wizard.EvidenceWizardTests.test_untagged_full_fixture_mapping) ... ok
+test_viewing_state_does_not_approve_and_restores (test_evidence_wizard.EvidenceWizardTests.test_viewing_state_does_not_approve_and_restores) ... ok
+test_complete_criterion_coverage_and_unique_deliverables (test_action_playbook.ActionPlaybookTests.test_complete_criterion_coverage_and_unique_deliverables) ... ok
+test_conditional_and_discrepancy_do_not_invent_findings (test_action_playbook.ActionPlaybookTests.test_conditional_and_discrepancy_do_not_invent_findings) ... ok
+test_legacy_grouped_edits_preserved_not_silently_reassigned (test_action_playbook.ActionPlaybookTests.test_legacy_grouped_edits_preserved_not_silently_reassigned) ... ok
+test_low_score_vs_adequate_vs_strong_and_unknown (test_action_playbook.ActionPlaybookTests.test_low_score_vs_adequate_vs_strong_and_unknown) ... ok
+test_actual_interview_measurement_discrepancy_guard (test_dashboard_logic.DashboardTests.test_actual_interview_measurement_discrepancy_guard) ... ok
+test_complete_persona_calculation (test_dashboard_logic.DashboardTests.test_complete_persona_calculation) ... ok
+test_fictional_example_no_overwrite_and_snapshot_source_binding (test_dashboard_logic.DashboardTests.test_fictional_example_no_overwrite_and_snapshot_source_binding) ... ok
+test_guidance_is_optional_and_declaration_not_validation (test_dashboard_logic.DashboardTests.test_guidance_is_optional_and_declaration_not_validation) ... ok
+test_no_evidence_plan_not_failure (test_dashboard_logic.DashboardTests.test_no_evidence_plan_not_failure) ... ok
+test_reviewed_weak_plan_and_candidate_caution (test_dashboard_logic.DashboardTests.test_reviewed_weak_plan_and_candidate_caution) ... ok
+test_tag_hint_not_automatic_support_and_review_refs_required (test_dashboard_logic.DashboardTests.test_tag_hint_not_automatic_support_and_review_refs_required) ... ok
+test_action_priority_weight_scope_and_discrepancy (test_dashboard_v098.DashboardV098Tests.test_action_priority_weight_scope_and_discrepancy) ... ok
+test_classification_candidate_not_declaration_and_cache_invalidation (test_dashboard_v098.DashboardV098Tests.test_classification_candidate_not_declaration_and_cache_invalidation) ... ok
+test_documentary_conflict_same_period_and_different_period (test_dashboard_v098.DashboardV098Tests.test_documentary_conflict_same_period_and_different_period) ... ok
+test_high_anchor_requires_explicit_operating_context (test_dashboard_v098.DashboardV098Tests.test_high_anchor_requires_explicit_operating_context) ... ok
+test_larger_dashboard_file_original_limit_unchanged (test_dashboard_v098.DashboardV098Tests.test_larger_dashboard_file_original_limit_unchanged) ... ok
+test_encrypted_checkpoint_and_restart (test_dashboard_persistent.DashboardPersistenceTests.test_encrypted_checkpoint_and_restart) ... ok
+test_refuses_old_workbench (test_dashboard_persistent.DashboardPersistenceTests.test_refuses_old_workbench) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 10.269s
+
+OK

@@ -1,0 +1,1 @@
+PASS: >256 KiB upload, mixed batch partial success, progress meter, automatic category mapping and document viewer, plan prioritisation and mobile.

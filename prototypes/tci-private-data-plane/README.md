@@ -73,3 +73,6 @@ Run `python simple_preview.py --dashboard --enable-local-model --port 8778` or d
 
 ## v0.9.9 actionable roadmap
 `python simple_preview.py --dashboard --enable-local-model --port 8779` or `start-dashboard-uat.command`. Criterion-specific proposed action playbook for all 28 criteria, independent editable tasks by horizon, source-bound rationale, accountable role and concrete deliverable/completion check. Filter Action Plan by dimension/horizon; CSV and PDF export the visible tasks. No evidence produces verification tasks rather than assumed deficiencies; 1–2 remediation and 3 uplift remain conditional if AI-only. High anchors produce sustain/reassessment. See V099-UAT-RELEASE.md. Fictional local UAT only.
+
+## v0.10.0 evidence collection wizard
+Run `python simple_preview.py --dashboard --enable-local-model --port 8780` or double-click `start-dashboard-uat.command`. Evidence overview with all 32 optional categories, supported formats and limits, one bulk selection/drop and upload. Candidate mapping is automatic; no document category selection. Sequential document viewer opens after successful batch; next/previous/skip/resume and viewed status are browsing controls, not evidence approval. Unmatched files remain. See V0100-UAT-RELEASE.md. Fictional local UAT only.

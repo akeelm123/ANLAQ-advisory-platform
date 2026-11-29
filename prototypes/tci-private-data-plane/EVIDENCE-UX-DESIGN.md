@@ -1,0 +1,5 @@
+# Evidence UX contract
+Job: assessor collects and understands available supporting documents; no manual classification burden.
+Path: high-level catalogue and supported format overview → one bulk selection/drop → one upload and automatic mapping → optional sequential document viewer → continue to short interviews. No specific recommended document mandatory. 
+States: empty guide, selection summary, per-file progress, partial/refused results, mapped/unmapped candidate status; wizard loading, preview ready/error, previous/next/skip/close/resume. Only explicit viewed acknowledgement, never confirmation of evidence sufficiency or score. Preserve selected files on expiry and resume; keep validated access and fictional-only scope. 
+Visual: existing ANLAQ ivory/midnight palette, seven compact evidence groups; one primary action, small format chips, readable split viewer with optional candidate-alignment detail and keyboard-accessible controls. Mobile stacks content; no manual tag controls on normal flow. Existing review gates and audit traces remain.
