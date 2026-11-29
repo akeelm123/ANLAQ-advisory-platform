@@ -1,0 +1,1 @@
+PASS: 32-category overview/4 formats, one untagged 3-file batch, automatic alignment, wizard next/previous/skip/resume/finish, unknown retained, viewed state after sign-in, mobile and interview handoff.

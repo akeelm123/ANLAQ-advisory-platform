@@ -76,3 +76,6 @@ Run `python simple_preview.py --dashboard --enable-local-model --port 8778` or d
 
 ## v0.10.0 evidence collection wizard
 Run `python simple_preview.py --dashboard --enable-local-model --port 8780` or double-click `start-dashboard-uat.command`. Evidence overview with all 32 optional categories, supported formats and limits, one bulk selection/drop and upload. Candidate mapping is automatic; no document category selection. Sequential document viewer opens after successful batch; next/previous/skip/resume and viewed status are browsing controls, not evidence approval. Unmatched files remain. See V0100-UAT-RELEASE.md. Fictional local UAT only.
+
+## v0.10.1 draft scoring fix
+Run `python simple_preview.py --dashboard --enable-local-model --port 8781` or `start-dashboard-uat.command`. Preliminary evidence-only draft generation works before interviews; partial diagnostic shows assessed-scope weighted mean and explicit canonical weight coverage, never imputes missing anchors. Complete canonical and reviewed scores remain separate. Progress shown dimension-by-dimension; unresolved gaps and model availability explained. See V0101-UAT-RELEASE.md and actual model UAT report. Fictional UAT only.

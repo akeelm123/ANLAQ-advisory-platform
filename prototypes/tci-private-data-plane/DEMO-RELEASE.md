@@ -1,2 +1,2 @@
-# Release note — v0.10.0 UAT candidate
-Evidence overview, supported formats, one bulk upload and automatic candidate mapping, sequential document viewing wizard with next/previous/skip/resume, saved viewed status, and existing evidence-first scoring and individual action plan. Fictional local UAT only; no production or real-client use.
+# Release note — v0.10.1 UAT candidate
+Fixed zero-eligible-criteria without interviews and visually blank incomplete score. Evidence-only draft, assessed-weight coverage and numeric partial diagnostic, progressive display and persistence, explicit gap reasons, persona and snapshot diagnostics. Complete canonical and reviewed judgement remain locked until methodology requirements are met. Fictional UAT only.

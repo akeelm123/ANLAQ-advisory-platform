@@ -1,0 +1,30 @@
+test_conflict_and_missing_never_imputed (test_draft_scoring.DraftScoringTests.test_conflict_and_missing_never_imputed) ... ok
+test_document_only_prepare_and_numeric_draft (test_draft_scoring.DraftScoringTests.test_document_only_prepare_and_numeric_draft) ... ok
+test_empty_and_full_canonical_distinction (test_draft_scoring.DraftScoringTests.test_empty_and_full_canonical_distinction) ... ok
+test_unequal_weights_and_stale_answer (test_draft_scoring.DraftScoringTests.test_unequal_weights_and_stale_answer) ... ok
+test_complete_weighted_calculation_and_guards (test_simple_scoring.SimpleTests.test_complete_weighted_calculation_and_guards) ... ok
+test_exact_weights_and_no_default_score (test_simple_scoring.SimpleTests.test_exact_weights_and_no_default_score) ... ok
+test_upload_and_rank_citations (test_simple_scoring.SimpleTests.test_upload_and_rank_citations) ... ok
+test_missing_model_result_retried_without_forcing_score (test_simple_ai.ModelCandidateTests.test_missing_model_result_retried_without_forcing_score) ... ok
+test_possible_measurement_conflict_withholds_candidate (test_simple_ai.ModelCandidateTests.test_possible_measurement_conflict_withholds_candidate) ... ok
+test_reject_fabricated_reference_and_non_integer (test_simple_ai.ModelCandidateTests.test_reject_fabricated_reference_and_non_integer) ... ok
+test_valid_reference_and_unknown (test_simple_ai.ModelCandidateTests.test_valid_reference_and_unknown) ... ok
+test_actual_interview_measurement_discrepancy_guard (test_dashboard_logic.DashboardTests.test_actual_interview_measurement_discrepancy_guard) ... ok
+test_complete_persona_calculation (test_dashboard_logic.DashboardTests.test_complete_persona_calculation) ... ok
+test_fictional_example_no_overwrite_and_snapshot_source_binding (test_dashboard_logic.DashboardTests.test_fictional_example_no_overwrite_and_snapshot_source_binding) ... ok
+test_guidance_is_optional_and_declaration_not_validation (test_dashboard_logic.DashboardTests.test_guidance_is_optional_and_declaration_not_validation) ... ok
+test_no_evidence_plan_not_failure (test_dashboard_logic.DashboardTests.test_no_evidence_plan_not_failure) ... ok
+test_reviewed_weak_plan_and_candidate_caution (test_dashboard_logic.DashboardTests.test_reviewed_weak_plan_and_candidate_caution) ... ok
+test_tag_hint_not_automatic_support_and_review_refs_required (test_dashboard_logic.DashboardTests.test_tag_hint_not_automatic_support_and_review_refs_required) ... ok
+test_complete_criterion_coverage_and_unique_deliverables (test_action_playbook.ActionPlaybookTests.test_complete_criterion_coverage_and_unique_deliverables) ... ok
+test_conditional_and_discrepancy_do_not_invent_findings (test_action_playbook.ActionPlaybookTests.test_conditional_and_discrepancy_do_not_invent_findings) ... ok
+test_legacy_grouped_edits_preserved_not_silently_reassigned (test_action_playbook.ActionPlaybookTests.test_legacy_grouped_edits_preserved_not_silently_reassigned) ... ok
+test_low_score_vs_adequate_vs_strong_and_unknown (test_action_playbook.ActionPlaybookTests.test_low_score_vs_adequate_vs_strong_and_unknown) ... ok
+test_unrelated_document_retained_without_forced_alignment (test_evidence_wizard.EvidenceWizardTests.test_unrelated_document_retained_without_forced_alignment) ... ok
+test_untagged_full_fixture_mapping (test_evidence_wizard.EvidenceWizardTests.test_untagged_full_fixture_mapping) ... ok
+test_viewing_state_does_not_approve_and_restores (test_evidence_wizard.EvidenceWizardTests.test_viewing_state_does_not_approve_and_restores) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 14.680s
+
+OK

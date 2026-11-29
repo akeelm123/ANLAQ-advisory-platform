@@ -67,7 +67,7 @@ class SimpleAssessment:
         byid={r["id"]:r for r in self.analyze()["criteria"]}
         for q,c in candidates.items():
             refs=[byid[q]["sources"][int(i)-1] for i in c.get("sourceIds",[]) if isinstance(i,str) and i.isdigit() and 1<=int(i)<=len(byid[q]["sources"])]
-            self.proposals[q]={"score":c["score"],"answer":interviews[q],"status":c.get("status","test_fixture"),"rationale":c.get("rationale",""),"model":model,"modelDigest":model_digest,"sourceRefs":[{"digest":s["digest"],"locator":s["locator"],"quoteSha256":hashlib.sha256(s["quote"].encode()).hexdigest()} for s in refs]}
+            self.proposals[q]={"score":c["score"],"answer":interviews.get(q,""),"status":c.get("status","test_fixture"),"rationale":c.get("rationale",""),"model":model,"modelDigest":model_digest,"sourceRefs":[{"digest":s["digest"],"locator":s["locator"],"quoteSha256":hashlib.sha256(s["quote"].encode()).hexdigest()} for s in refs]}
     def calculate(self,rows,interviews):
         if not isinstance(rows,dict) or not isinstance(interviews,dict):raise ValueError("Invalid review")
         expected={c["id"] for c in self.criteria}
@@ -84,11 +84,22 @@ class SimpleAssessment:
             interview=interviews.get(q)
             if not isinstance(interview,str) or not interview.strip() or len(interview)>4000:continue
             accepted[q]=score
-        proposed={q:p["score"] for q,p in self.proposals.items() if p["score"] is not None and p["answer"]==interviews.get(q) and results[q]["sources"]}
+        proposed={q:p["score"] for q,p in self.proposals.items() if p["score"] is not None and p["answer"]==interviews.get(q,"") and results[q]["sources"]}
         dimensions={}
+        def assessed_mean(group,values):
+            weight=sum(Decimal(str(c["criterionWeight"])) for c in group if c["id"] in values)
+            numerator=sum(Decimal(str(values[c["id"]]))*Decimal(str(c["criterionWeight"])) for c in group if c["id"] in values)
+            return float(numerator/weight) if weight else None,float(weight)
         for d in self.weights:
             group=[c for c in self.criteria if c["dimension"]==d]; ids={c["id"] for c in group}
-            dimensions[d]={"weight":self.weights[d],"reviewed":len(ids&accepted.keys()),"total":len(ids),"proposal":float(sum(Decimal(proposed[c["id"]])*Decimal(c["criterionWeight"])/100 for c in group)) if ids<=proposed.keys() else None,"score":float(sum(Decimal(accepted[c["id"]])*Decimal(c["criterionWeight"])/100 for c in group)) if ids<=accepted.keys() else None}
+            partial,pweight=assessed_mean(group,proposed);review_partial,rweight=assessed_mean(group,accepted)
+            dimensions[d]={"weight":self.weights[d],"reviewed":len(ids&accepted.keys()),"proposed":len(ids&proposed.keys()),"total":len(ids),"proposal":partial if ids<=proposed.keys() else None,"score":review_partial if ids<=accepted.keys() else None,"partialProposal":partial,"proposalWeightCoverage":pweight,"partialReviewed":review_partial,"reviewedWeightCoverage":rweight}
         total=weighted_dimensions({d:v["score"] for d,v in dimensions.items()},self.weights) if len(accepted)==28 else None
         suggestion=weighted_dimensions({d:v["proposal"] for d,v in dimensions.items()},self.weights) if len(proposed)==28 else None
-        return {"criterionResults":[{"id":q,"reviewedScore":accepted.get(q),"candidateScore":proposed.get(q),"sourceCount":len(results[q]["sources"]),"interviewCaptured":isinstance(interviews.get(q),str) and bool(interviews[q].strip()),"materialConflict":isinstance(rows.get(q),dict) and rows[q].get("conflict") is True} for q in sorted(expected)],"unreviewedModelScore":float(suggestion) if suggestion is not None else None,"proposedCriteria":len(proposed),"reviewed":len(accepted),"totalCriteria":28,"dimensions":dimensions,"draftScore":float(total) if total is not None else None,"productionLocked":True,"independentReviewRequired":True}
+        # Separate assessed-scope diagnostic. The canonical score remains complete-only;
+        # this does not impute missing anchors or change canonical methodology weights.
+        weights={c["id"]:Decimal(str(self.weights[c["dimension"]]))*Decimal(str(c["criterionWeight"]))/100 for c in self.criteria}
+        covered=sum(weights[q] for q in proposed);weighted=sum(Decimal(str(s))*weights[q] for q,s in proposed.items())
+        partial=float(weighted/covered) if covered else None
+        diagnostic={"score":partial,"coveredWeight":float(covered),"missingWeight":float(100-covered),"assessedCriteria":len(proposed),"totalCriteria":28,"label":"Evidence-supported assessed-scope mean; not a canonical TCI score","canonicalComplete":suggestion is not None}
+        return {"evidenceDraft":diagnostic,"criterionResults":[{"id":q,"reviewedScore":accepted.get(q),"candidateScore":proposed.get(q),"sourceCount":len(results[q]["sources"]),"interviewCaptured":isinstance(interviews.get(q),str) and bool(interviews[q].strip()),"materialConflict":isinstance(rows.get(q),dict) and rows[q].get("conflict") is True} for q in sorted(expected)],"unreviewedModelScore":float(suggestion) if suggestion is not None else None,"proposedCriteria":len(proposed),"reviewed":len(accepted),"totalCriteria":28,"dimensions":dimensions,"draftScore":float(total) if total is not None else None,"productionLocked":True,"independentReviewRequired":True}

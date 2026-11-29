@@ -63,14 +63,19 @@ class DashboardAssessment(SimpleAssessment):
             if isinstance(refs,list) and refs and len(set(refs))==len(refs) and all(isinstance(i,str) and i.isdigit() and 1<=int(i)<=len(byid[q]["sources"]) for i in refs):eligible[q]=row
         r=super().calculate(eligible,interviews)
         for criterion in r["criterionResults"]:
-            q=criterion["id"];criterion["finding"]=eligible[q].get("rationale","")[:500] if criterion["reviewedScore"] is not None else (self.proposals.get(q,{}).get("rationale","")[:500] if self.proposals.get(q,{}).get("answer")==interviews.get(q) else "");criterion["proposalStatus"]=self.proposals.get(q,{}).get("status") if self.proposals.get(q,{}).get("answer")==interviews.get(q) else None;criterion["sourceRefs"]=self.proposals.get(q,{}).get("sourceRefs",[]) if criterion["proposalStatus"] else []
+            q=criterion["id"];criterion["finding"]=eligible[q].get("rationale","")[:500] if criterion["reviewedScore"] is not None else (self.proposals.get(q,{}).get("rationale","")[:500] if self.proposals.get(q,{}).get("answer")==interviews.get(q,"") else "");criterion["proposalStatus"]=self.proposals.get(q,{}).get("status") if self.proposals.get(q,{}).get("answer")==interviews.get(q,"") else None;criterion["sourceRefs"]=self.proposals.get(q,{}).get("sourceRefs",[]) if criterion["proposalStatus"] else []
+            criterion["draftStatus"]=("reviewed" if criterion["reviewedScore"] is not None else criterion["proposalStatus"] or ("not_generated" if criterion["sourceCount"] else "no_evidence"))
             if criterion["reviewedScore"] is not None:
                 refs=[byid[q]["sources"][int(i)-1] for i in eligible[q]["sourceIds"]];criterion["sourceRefs"]=[{"digest":s["digest"],"locator":s["locator"],"quoteSha256":hashlib.sha256(s["quote"].encode()).hexdigest()} for s in refs]
-        r["personaScores"]={}
+        r["personaScores"]={};candidate_rows={x["id"]:x["candidateScore"] for x in r["criterionResults"] if x["candidateScore"] is not None}
         for name,w in self.lenses.items():
             for field in ("score","proposal"):
                 values={d:v[field] for d,v in r["dimensions"].items()}
                 r["personaScores"].setdefault(name,{})[field]=float(weighted_dimensions(values,w)) if all(v is not None for v in values.values()) else None
+            weights={c["id"]:Decimal(str(w[c["dimension"]]))*Decimal(str(c["criterionWeight"]))/100 for c in self.criteria}
+            covered=sum(weights[q] for q in candidate_rows)
+            r["personaScores"][name]["partialProposal"]=float(sum(Decimal(str(v))*weights[q] for q,v in candidate_rows.items())/covered) if covered else None
+            r["personaScores"][name]["coveredWeight"]=float(covered)
         r["actionPlan"]=self.plan(r["criterionResults"])
         return r
     def load_example(self,fixtures):
@@ -122,8 +127,10 @@ class DashboardAssessment(SimpleAssessment):
         r=self.calculate(w["reviews"],w["answers"]);lens=w["persona"]
         score=r["draftScore"] if lens=="Canonical TCI" else r["personaScores"][lens]["score"]
         candidate=r["unreviewedModelScore"] if lens=="Canonical TCI" else r["personaScores"][lens]["proposal"]
-        status="Reviewed fictional draft" if score is not None else "Unreviewed AI candidate" if candidate is not None else "Incomplete"
-        snap={"id":uuid.uuid4().hex,"title":title,"date":time.strftime("%Y-%m-%d %H:%M:%S UTC",time.gmtime()),"lens":lens,"score":score if score is not None else candidate,"status":status,"target":w.get("target"),"result":r,"actions":self.current_plan(r),"inputDigests":list(self.raw_files)}
+        partial=r["evidenceDraft"]["score"] if lens=="Canonical TCI" else r["personaScores"][lens]["partialProposal"]
+        coverage=r["evidenceDraft"]["coveredWeight"] if lens=="Canonical TCI" else r["personaScores"][lens]["coveredWeight"]
+        status="Reviewed fictional draft" if score is not None else "Unreviewed AI candidate" if candidate is not None else f"Partial evidence draft ({coverage:.1f}% weight; not complete)" if partial is not None else "Incomplete"
+        snap={"id":uuid.uuid4().hex,"title":title,"date":time.strftime("%Y-%m-%d %H:%M:%S UTC",time.gmtime()),"lens":lens,"score":score if score is not None else candidate if candidate is not None else partial,"status":status,"target":w.get("target"),"result":r,"actions":self.current_plan(r),"inputDigests":list(self.raw_files)}
         self.snapshots.append(snap)
         return self.workspace_view()
     def snapshot_detail(self,id):
