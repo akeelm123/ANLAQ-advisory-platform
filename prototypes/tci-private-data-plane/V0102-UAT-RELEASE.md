@@ -1,0 +1,3 @@
+# v0.10.2 — local OCR and parallel fictional UAT
+
+320 service regression tests passed, including actual local PNG/JPEG/scanned PDF OCR and invalid image rejection. One additional loopback integration test passed: simultaneous evidence intake in independent persistent slots, cross-slot isolation, restart recovery, old-token rejection. JavaScript syntax check passed. Ollama list confirmed gpt-oss:20b installed (13 GB); SQLite 3.53.1. Shared model concurrency is not benchmarked. Browser end-to-end OCR and remote tester access are not yet accepted. See LOCAL-COHORT-ARCHITECTURE.md. No public deployment, production release or real evidence.

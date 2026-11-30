@@ -40,6 +40,7 @@ class SimpleHandler(Handler):
                 if data.get("synthetic") is not True:raise Invalid("Confirm fictional example")
                 return self.payload(201,assessment.load_example(json.loads((HERE/"narrative-fixtures.json").read_text())["fixtures"]))
             if self.server.dashboard and method=="POST" and self.path=="/api/tag":return self.payload(200,assessment.tag(data["digest"],data["requestId"]))
+            if self.server.dashboard and method=="POST" and self.path=="/api/original":return self.payload(200,assessment.original(data["digest"]))
             if self.server.dashboard and method=="POST" and self.path=="/api/source":return self.payload(200,assessment.source(data["digest"]))
             if method=="POST" and self.path=="/api/upload":
                 if data.get("synthetic") is not True:raise Invalid("Confirm fictional input")

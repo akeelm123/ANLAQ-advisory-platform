@@ -6,6 +6,7 @@ from scoring import weighted_dimensions
 from dashboard_parser import parse_dashboard_document,MAX_DASHBOARD_FILE
 from dashboard_classification import suggest_categories,build_index
 from action_playbook import PLAYBOOK
+from local_ocr import status as ocr_status
 
 class DashboardAssessment(SimpleAssessment):
     MAX_FILES=64
@@ -20,7 +21,7 @@ class DashboardAssessment(SimpleAssessment):
         if any(sum(v.values())!=100 for v in self.lenses.values()):raise ValueError("Invalid persona weights")
     def metadata(self):
         base=super().metadata()
-        return {**base,"documentGuide":list(self.catalogue.values()),"personaWeights":self.lenses,"maxFiles":self.MAX_FILES,"maxFileBytes":self.MAX_FILE_BYTES,"maxTotalBytes":self.MAX_TOTAL_BYTES,"methodologyVersion":"v1.0-reconstructed-rc.1"}
+        return {**base,"documentGuide":list(self.catalogue.values()),"personaWeights":self.lenses,"maxFiles":self.MAX_FILES,"maxFileBytes":self.MAX_FILE_BYTES,"maxTotalBytes":self.MAX_TOTAL_BYTES,"ocr":ocr_status(),"methodologyVersion":"v1.0-reconstructed-rc.1"}
     def add(self,name,raw,request_id=None):
         if request_id not in (None,"") and request_id not in self.catalogue:raise ValueError("Unknown recommended document category")
         digest=hashlib.sha256(raw).hexdigest()
@@ -60,13 +61,15 @@ class DashboardAssessment(SimpleAssessment):
         for q,row in rows.items():
             if q not in byid or not isinstance(row,dict):raise ValueError("Invalid criterion review")
             refs=row.get("sourceIds",[])
-            if isinstance(refs,list) and refs and len(set(refs))==len(refs) and all(isinstance(i,str) and i.isdigit() and 1<=int(i)<=len(byid[q]["sources"]) for i in refs):eligible[q]=row
+            if isinstance(refs,list) and refs and len(set(refs))==len(refs) and all(isinstance(i,str) and i.isdigit() and 1<=int(i)<=len(byid[q]["sources"]) for i in refs):
+                selected=[byid[q]["sources"][int(i)-1] for i in refs]
+                if not any(x.get("extraction")=="ocr" for x in selected) or row.get("ocrConfirmed") is True:eligible[q]=row
         r=super().calculate(eligible,interviews)
         for criterion in r["criterionResults"]:
             q=criterion["id"];criterion["finding"]=eligible[q].get("rationale","")[:500] if criterion["reviewedScore"] is not None else (self.proposals.get(q,{}).get("rationale","")[:500] if self.proposals.get(q,{}).get("answer")==interviews.get(q,"") else "");criterion["proposalStatus"]=self.proposals.get(q,{}).get("status") if self.proposals.get(q,{}).get("answer")==interviews.get(q,"") else None;criterion["sourceRefs"]=self.proposals.get(q,{}).get("sourceRefs",[]) if criterion["proposalStatus"] else []
             criterion["draftStatus"]=("reviewed" if criterion["reviewedScore"] is not None else criterion["proposalStatus"] or ("not_generated" if criterion["sourceCount"] else "no_evidence"))
             if criterion["reviewedScore"] is not None:
-                refs=[byid[q]["sources"][int(i)-1] for i in eligible[q]["sourceIds"]];criterion["sourceRefs"]=[{"digest":s["digest"],"locator":s["locator"],"quoteSha256":hashlib.sha256(s["quote"].encode()).hexdigest()} for s in refs]
+                refs=[byid[q]["sources"][int(i)-1] for i in eligible[q]["sourceIds"]];criterion["sourceRefs"]=[{"digest":s["digest"],"locator":s["locator"],"quoteSha256":hashlib.sha256(s["quote"].encode()).hexdigest(),"extraction":s.get("extraction","text")} for s in refs]
         r["personaScores"]={};candidate_rows={x["id"]:x["candidateScore"] for x in r["criterionResults"] if x["candidateScore"] is not None}
         for name,w in self.lenses.items():
             for field in ("score","proposal"):
@@ -92,6 +95,9 @@ class DashboardAssessment(SimpleAssessment):
     def source(self,digest):
         if digest not in self.raw_files or hashlib.sha256(self.raw_files[digest]).hexdigest()!=digest:raise ValueError("Unknown or changed source")
         return {"digest":digest,"name":self.files[digest]["meta"]["name"],"segments":self.files[digest]["segments"]}
+    def original(self,digest):
+        if digest not in self.raw_files or hashlib.sha256(self.raw_files[digest]).hexdigest()!=digest:raise ValueError("Unknown source")
+        return {"name":self.files[digest]["meta"]["name"],"digest":digest,"content":base64.b64encode(self.raw_files[digest]).decode()}
     def workspace_view(self):
         return {**self.workspace,"legacyPlanEditCount":len(self.legacy_plan_edits),"snapshots":[{k:s[k] for k in ("id","title","date","lens","score","status")} for s in self.snapshots]}
     def save_workspace(self,data):
@@ -105,9 +111,9 @@ class DashboardAssessment(SimpleAssessment):
         if not isinstance(answers,dict) or not isinstance(reviews,dict) or not isinstance(edits,dict) or not set(answers)<=ids or not set(reviews)<=ids:raise ValueError("Invalid workspace criteria")
         if any(not isinstance(v,str) or len(v)>4000 for v in answers.values()):raise ValueError("Invalid interview response")
         for v in reviews.values():
-            if not isinstance(v,dict) or not set(v)<={"score","confirmed","conflict","operating","rationale","sourceIds","model","candidateStatus"}:raise ValueError("Invalid review draft")
+            if not isinstance(v,dict) or not set(v)<={"score","confirmed","conflict","operating","rationale","sourceIds","model","candidateStatus","ocrConfirmed"}:raise ValueError("Invalid review draft")
             if v.get("score") is not None and (type(v["score"]) is not int or v["score"] not in range(1,6)):raise ValueError("Invalid anchor")
-            if any(type(v.get(k,False)) is not bool for k in ("confirmed","conflict","operating")) or not isinstance(v.get("rationale",""),str) or len(v.get("rationale",""))>2000:raise ValueError("Invalid review draft")
+            if any(type(v.get(k,False)) is not bool for k in ("confirmed","conflict","operating","ocrConfirmed")) or not isinstance(v.get("rationale",""),str) or len(v.get("rationale",""))>2000:raise ValueError("Invalid review draft")
             if "sourceIds" in v and (not isinstance(v["sourceIds"],list) or len(v["sourceIds"])>5 or any(x not in ("1","2","3","4","5") for x in v["sourceIds"])):raise ValueError("Invalid source references")
             if "model" in v and (not isinstance(v["model"],str) or len(v["model"])>100):raise ValueError("Invalid model label")
             if "candidateStatus" in v and v["candidateStatus"] not in ("model_candidate","model_withheld","model_unavailable","conflict_review_required","operating_evidence_review_required"):raise ValueError("Invalid candidate status")

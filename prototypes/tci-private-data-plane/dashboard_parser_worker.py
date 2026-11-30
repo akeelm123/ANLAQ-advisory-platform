@@ -4,6 +4,7 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import document_parser as parser
 from dashboard_parser import MAX_DASHBOARD_FILE,MAX_DASHBOARD_BODY,MAX_DASHBOARD_RESULT
+from local_ocr import parse_pdf,parse_image
 def main():
     try:
         resource.setrlimit(resource.RLIMIT_CPU,(10,10))
@@ -12,7 +13,9 @@ def main():
         request=json.loads(raw)
         parser.MAX_FILE=MAX_DASHBOARD_FILE;parser.MAX_TEXT=512*1024
         # Keep archive expansion, segment, PDF page and spreadsheet limits unchanged.
-        parsed=parser._parse_document(request["filename"],base64.b64decode(request["data"],validate=True))
+        filename=request["filename"];data=base64.b64decode(request["data"],validate=True);suffix=Path(filename).suffix.lower()
+        if not 0<len(data)<=MAX_DASHBOARD_FILE:raise parser.UnsupportedDocument("Dashboard preview file limit is 1 MiB")
+        parsed=parse_pdf(data) if suffix==".pdf" else parse_image(filename,data) if suffix in (".png",".jpg",".jpeg") else parser._parse_document(filename,data)
         result=json.dumps({"result":parsed},ensure_ascii=False,separators=(",",":")).encode()
         if len(result)>MAX_DASHBOARD_RESULT:raise parser.UnsupportedDocument("Dashboard parser output limit")
         sys.stdout.buffer.write(result)

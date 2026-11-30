@@ -28,7 +28,7 @@ class SimpleAssessment:
         if digest in self.files:return self.files[digest]["meta"]
         if len(self.files)>=self.MAX_FILES:raise ValueError(f"Maximum {self.MAX_FILES} fictional files per preview")
         parsed=self.parser(name,raw)
-        meta={"name":name,"digest":digest,"segments":len(parsed["segments"]),"format":parsed["format"],"scanStatus":"not_scanned"}
+        meta={"name":name,"digest":digest,"segments":len(parsed["segments"]),"format":parsed["format"],"scanStatus":"not_scanned","extraction":parsed.get("extraction","text"),"ocrPages":parsed.get("ocrPages",0),"ocrEngine":parsed.get("ocrEngine")}
         self.files[digest]={"meta":meta,"segments":parsed["segments"]};self.proposals.clear();self._analysis_cache=None
         return meta
     def analyze(self):
@@ -45,7 +45,7 @@ class SimpleAssessment:
                 overlap=qterms&segment_terms;ordinary=len([w for w in overlap if not w.startswith("concept")]);value=ordinary*3+(len(overlap)-ordinary)*2
                 tags=set(record["meta"].get("declaredRequests",[]));primary_match=bool(tags&primary_ids);other_match=bool(tags&other_ids)
                 if (value>=9 and ordinary>=2) or (primary_match and value>=6 and ordinary>=1):
-                    candidates.append({"digest":digest,"file":record["meta"]["name"],"locator":s["location"],"quote":s["text"][:1200],"relevance":value,"rank":value+(12 if primary_match else 4 if other_match else 0),"declaredCategory":"primary" if primary_match else "related" if other_match else None})
+                    candidates.append({"digest":digest,"file":record["meta"]["name"],"locator":s["location"],"quote":s["text"][:1200],"extraction":s.get("extraction","text"),"relevance":value,"rank":value+(12 if primary_match else 4 if other_match else 0),"declaredCategory":"primary" if primary_match else "related" if other_match else None})
             candidates.sort(key=lambda x:(-x["rank"],x["digest"],x["locator"]))
             first=[];later=[];seen=set()
             for x in candidates:
@@ -67,7 +67,7 @@ class SimpleAssessment:
         byid={r["id"]:r for r in self.analyze()["criteria"]}
         for q,c in candidates.items():
             refs=[byid[q]["sources"][int(i)-1] for i in c.get("sourceIds",[]) if isinstance(i,str) and i.isdigit() and 1<=int(i)<=len(byid[q]["sources"])]
-            self.proposals[q]={"score":c["score"],"answer":interviews.get(q,""),"status":c.get("status","test_fixture"),"rationale":c.get("rationale",""),"model":model,"modelDigest":model_digest,"sourceRefs":[{"digest":s["digest"],"locator":s["locator"],"quoteSha256":hashlib.sha256(s["quote"].encode()).hexdigest()} for s in refs]}
+            self.proposals[q]={"score":c["score"],"answer":interviews.get(q,""),"status":c.get("status","test_fixture"),"rationale":c.get("rationale",""),"model":model,"modelDigest":model_digest,"sourceRefs":[{"digest":s["digest"],"locator":s["locator"],"quoteSha256":hashlib.sha256(s["quote"].encode()).hexdigest(),"extraction":s.get("extraction","text")} for s in refs]}
     def calculate(self,rows,interviews):
         if not isinstance(rows,dict) or not isinstance(interviews,dict):raise ValueError("Invalid review")
         expected={c["id"] for c in self.criteria}

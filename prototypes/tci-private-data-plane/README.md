@@ -79,3 +79,7 @@ Run `python simple_preview.py --dashboard --enable-local-model --port 8780` or d
 
 ## v0.10.1 draft scoring fix
 Run `python simple_preview.py --dashboard --enable-local-model --port 8781` or `start-dashboard-uat.command`. Preliminary evidence-only draft generation works before interviews; partial diagnostic shows assessed-scope weighted mean and explicit canonical weight coverage, never imputes missing anchors. Complete canonical and reviewed scores remain separate. Progress shown dimension-by-dimension; unresolved gaps and model availability explained. See V0101-UAT-RELEASE.md and actual model UAT report. Fictional UAT only.
+
+## v0.10.2 local OCR and parallel UAT
+
+See [local cohort architecture](LOCAL-COHORT-ARCHITECTURE.md) and [release checks](V0102-UAT-RELEASE.md). Launch the independent persistent fictional workspaces with `start-local-cohort.command`. Local English OCR supports PNG, JPEG and scanned PDFs after installation of Tesseract and Poppler. Remote access is not enabled.
