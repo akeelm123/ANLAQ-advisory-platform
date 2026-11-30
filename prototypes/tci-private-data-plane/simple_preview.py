@@ -8,6 +8,7 @@ from simple_scoring import SimpleAssessment
 from simple_ai import propose
 from dashboard_logic import DashboardAssessment
 from dashboard_parser import MAX_DASHBOARD_BODY
+from narrative import model_digest, NarrativeUnavailable
 
 STATIC={"/":("simple.html","text/html; charset=utf-8"),"/simple.js":("simple.js","text/javascript; charset=utf-8"),"/simple.css":("simple.css","text/css; charset=utf-8"),"/logo.svg":("logo.svg","image/svg+xml")}
 DASHBOARD_STATIC={"/":("dashboard.html","text/html; charset=utf-8"),"/dashboard.js":("dashboard.js","text/javascript; charset=utf-8"),"/dashboard.css":("dashboard.css","text/css; charset=utf-8"),"/logo.svg":("logo.svg","image/svg+xml")}
@@ -29,7 +30,13 @@ class SimpleHandler(Handler):
             except Denied:return self.payload(401,{"error":"Your session has expired. Sign in again.","code":"SESSION_EXPIRED"})
             actor=self.dp._actor(token,self.server.aid,{"assessor"});self.request_actor_id=actor["id"]
             assessment=self.server.assessment
-            if method=="GET" and self.path=="/api/methodology":return self.payload(200,{**assessment.metadata(),"modelEnabled":self.server.model_enabled})
+            if method=="GET" and self.path=="/api/methodology":return self.payload(200,{**assessment.metadata(),"modelEnabled":self.server.model_enabled,"persistent":hasattr(self.server,"workspace_store")})
+            if self.server.dashboard and method=="GET" and self.path=="/api/readiness":
+                ready=False
+                if self.server.model_enabled:
+                    try:model_digest();ready=True
+                    except NarrativeUnavailable:pass
+                return self.payload(200,{"modelReady":ready,"modelEnabled":self.server.model_enabled,"persistent":hasattr(self.server,"workspace_store"),"ocr":assessment.metadata()["ocr"]})
             if method=="GET" and self.path=="/api/analyze":return self.payload(200,assessment.analyze())
             if self.server.dashboard and self.path=="/api/workspace":
                 if method=="GET":return self.payload(200,assessment.workspace_view())
@@ -40,6 +47,7 @@ class SimpleHandler(Handler):
                 if data.get("synthetic") is not True:raise Invalid("Confirm fictional example")
                 return self.payload(201,assessment.load_example(json.loads((HERE/"narrative-fixtures.json").read_text())["fixtures"]))
             if self.server.dashboard and method=="POST" and self.path=="/api/tag":return self.payload(200,assessment.tag(data["digest"],data["requestId"]))
+            if self.server.dashboard and method=="POST" and self.path=="/api/preview-page":return self.payload(200,assessment.preview_page(data["digest"],data["page"]))
             if self.server.dashboard and method=="POST" and self.path=="/api/original":return self.payload(200,assessment.original(data["digest"]))
             if self.server.dashboard and method=="POST" and self.path=="/api/source":return self.payload(200,assessment.source(data["digest"]))
             if method=="POST" and self.path=="/api/upload":

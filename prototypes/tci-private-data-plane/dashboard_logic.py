@@ -16,7 +16,7 @@ class DashboardAssessment(SimpleAssessment):
     def __init__(self,reg,spec):
         super().__init__(reg,spec)
         self.category_index=build_index(self.catalogue,self.rules)
-        self.raw_files={};self.workspace={"answers":{},"reviews":{},"edits":{},"title":"Executive Confidence Snapshot","persona":"Canonical TCI","target":None,"evidenceViewed":[]};self.snapshots=[];self.legacy_plan_edits={}
+        self.raw_files={};self.workspace={"answers":{},"reviews":{},"edits":{},"title":"Executive Confidence Snapshot","persona":"Canonical TCI","target":None,"evidenceViewed":[],"mappingFlags":[]};self.snapshots=[];self.legacy_plan_edits={}
         self.lenses={name:{r[0]:float(Decimal(str(r[i]))*100) for r in reg["personaWeights"]} for i,name in enumerate(["Board","CIO","Chief Platform Officer","Transformation Office"],1)}
         if any(sum(v.values())!=100 for v in self.lenses.values()):raise ValueError("Invalid persona weights")
     def metadata(self):
@@ -30,7 +30,7 @@ class DashboardAssessment(SimpleAssessment):
         meta=super().add(name,raw)
         self.raw_files[digest]=raw
         if new:
-            self.workspace["reviews"]={};self.workspace["edits"]={};meta["suggestedRequests"]=suggest_categories(self.catalogue,self.files[digest]["segments"],self.category_index)
+            self.workspace["reviews"]={};meta["suggestedRequests"]=suggest_categories(self.catalogue,self.files[digest]["segments"],self.category_index)
         meta.setdefault("declaredRequests",[])
         if request_id:self.tag(digest,request_id)
         return meta
@@ -38,7 +38,7 @@ class DashboardAssessment(SimpleAssessment):
         if request_id not in self.catalogue or digest not in self.files:raise ValueError("Unknown document or recommended category")
         meta=self.files[digest]["meta"];meta.setdefault("declaredRequests",[])
         if request_id not in meta["declaredRequests"]:
-            meta["declaredRequests"].append(request_id);self._analysis_cache=None;self.proposals.clear();self.workspace["reviews"]={};self.workspace["edits"]={}
+            meta["declaredRequests"].append(request_id);self._analysis_cache=None;self.proposals.clear();self.workspace["reviews"]={}
         return meta
     def analyze(self):
         r=super().analyze()
@@ -98,13 +98,19 @@ class DashboardAssessment(SimpleAssessment):
     def original(self,digest):
         if digest not in self.raw_files or hashlib.sha256(self.raw_files[digest]).hexdigest()!=digest:raise ValueError("Unknown source")
         return {"name":self.files[digest]["meta"]["name"],"digest":digest,"content":base64.b64encode(self.raw_files[digest]).decode()}
+    def preview_page(self,digest,page):
+        if digest not in self.raw_files or hashlib.sha256(self.raw_files[digest]).hexdigest()!=digest:raise ValueError("Unknown source")
+        if type(page) is not int or not 1<=page<=20:raise ValueError("Invalid page")
+        return parse_dashboard_document(self.files[digest]["meta"]["name"],self.raw_files[digest],preview_page=page)
     def workspace_view(self):
         return {**self.workspace,"legacyPlanEditCount":len(self.legacy_plan_edits),"snapshots":[{k:s[k] for k in ("id","title","date","lens","score","status")} for s in self.snapshots]}
     def save_workspace(self,data):
-        if not isinstance(data,dict) or not {"answers","reviews","edits","title","persona"}<=set(data) or not set(data)<={"answers","reviews","edits","title","persona","target","evidenceViewed"}:raise ValueError("Invalid workspace")
-        data={**data,"target":data.get("target"),"evidenceViewed":data.get("evidenceViewed",[])};target=data["target"]
+        if not isinstance(data,dict) or not {"answers","reviews","edits","title","persona"}<=set(data) or not set(data)<={"answers","reviews","edits","title","persona","target","evidenceViewed","mappingFlags"}:raise ValueError("Invalid workspace")
+        data={**data,"target":data.get("target"),"evidenceViewed":data.get("evidenceViewed",[]),"mappingFlags":data.get("mappingFlags",[])};target=data["target"]
         viewed=data["evidenceViewed"]
         if not isinstance(viewed,list) or len(viewed)>self.MAX_FILES or any(not isinstance(x,str) or x not in self.raw_files for x in viewed) or len(set(viewed))!=len(viewed):raise ValueError("Invalid evidence browsing state")
+        flags=data["mappingFlags"]
+        if not isinstance(flags,list) or len(flags)>self.MAX_FILES or any(not isinstance(x,str) or x not in self.raw_files for x in flags) or len(set(flags))!=len(flags):raise ValueError("Invalid mapping flags")
         if target is not None and (type(target) is not int or target not in range(1,6)):raise ValueError("Invalid optional target")
         answers,reviews,edits=data["answers"],data["reviews"],data["edits"]
         ids={c["id"] for c in self.criteria}
@@ -117,7 +123,7 @@ class DashboardAssessment(SimpleAssessment):
             if "sourceIds" in v and (not isinstance(v["sourceIds"],list) or len(v["sourceIds"])>5 or any(x not in ("1","2","3","4","5") for x in v["sourceIds"])):raise ValueError("Invalid source references")
             if "model" in v and (not isinstance(v["model"],str) or len(v["model"])>100):raise ValueError("Invalid model label")
             if "candidateStatus" in v and v["candidateStatus"] not in ("model_candidate","model_withheld","model_unavailable","conflict_review_required","operating_evidence_review_required"):raise ValueError("Invalid candidate status")
-        result=self.calculate(reviews,answers);valid={x["id"] for x in result["actionPlan"]}
+        result=self.calculate(reviews,answers);valid={q+"-"+str(h) for q in ids for h in (30,90,180)}
         if not set(edits)<=valid:raise ValueError("Action edits are stale; regenerate from current assessment")
         for v in edits.values():
             if not isinstance(v,dict) or set(v)!={"owner","action","success"} or any(not isinstance(x,str) or len(x)>4000 for x in v.values()) or len(v["owner"])>140:raise ValueError("Invalid action edit")
@@ -125,7 +131,7 @@ class DashboardAssessment(SimpleAssessment):
         self.workspace=json.loads(json.dumps(data))
         return self.workspace_view()
     def current_plan(self,result):
-        return [{**a,**self.workspace["edits"].get(a["id"],{}),"status":"Edited proposal" if a["id"] in self.workspace["edits"] else "Proposed"} for a in result["actionPlan"]]
+        return [{**a,**self.workspace["edits"].get(a["id"],{}),"status":"Edited proposal — reconfirm against current evidence" if a["id"] in self.workspace["edits"] else "Proposed"} for a in result["actionPlan"]]
     def snapshot(self):
         if len(self.snapshots)>=20:raise ValueError("Maximum 20 fictional snapshots per workspace")
         w=self.workspace;title=w["title"].strip()
@@ -152,7 +158,7 @@ class DashboardAssessment(SimpleAssessment):
             if hashlib.sha256(raw).hexdigest()!=f["digest"]:raise ValueError("Source digest mismatch")
             self.add(f["name"],raw)
             for req in f["requests"]:self.add(f["name"],raw,req)
-        self.proposals=state["proposals"];w=state["workspace"];self.legacy_plan_edits=dict(state.get("legacyPlanEdits",{}));valid={a["id"] for a in self.calculate(w["reviews"],w["answers"])["actionPlan"]};self.legacy_plan_edits.update({k:v for k,v in w["edits"].items() if k not in valid});self.save_workspace({**w,"edits":{k:v for k,v in w["edits"].items() if k in valid}});self.snapshots=state["snapshots"]
+        self.proposals=state["proposals"];w=state["workspace"];self.legacy_plan_edits=dict(state.get("legacyPlanEdits",{}));valid={c["id"]+"-"+str(h) for c in self.criteria for h in (30,90,180)};self.legacy_plan_edits.update({k:v for k,v in w["edits"].items() if k not in valid});self.save_workspace({**w,"edits":{k:v for k,v in w["edits"].items() if k in valid}});self.snapshots=state["snapshots"]
     def plan(self,results):
         """One editable action per criterion/horizon; no generic response-bank advice."""
         byid={r["id"]:r for r in results};actions=[]

@@ -27,7 +27,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(status)
         self.send_header("Content-Type",content_type);self.send_header("Content-Length",str(size))
         self.send_header("Cache-Control","no-store");self.send_header("X-Content-Type-Options","nosniff");self.send_header("Referrer-Policy","no-referrer")
-        self.send_header("Content-Security-Policy","default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
+        self.send_header("Content-Security-Policy","default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'"+(" blob:" if getattr(self.server,"dashboard",False) else "")+"; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
         self.end_headers()
     def payload(self,status,data):
         b=json.dumps(data,ensure_ascii=False,separators=(",",":")).encode();self.headers_for(status,"application/json; charset=utf-8",len(b));self.wfile.write(b)

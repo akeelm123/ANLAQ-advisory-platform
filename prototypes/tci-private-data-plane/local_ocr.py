@@ -71,3 +71,17 @@ def parse_pdf(raw):
     if len(all_segments)>3000 or sum(len(x["text"]) for x in all_segments)>512*1024:raise UnsupportedDocument("Combined extracted-text limit")
     all_segments.sort(key=lambda x:int(x["location"].split()[2].rstrip(",")))
     return {"format":"pdf","segments":all_segments,"extraction":"mixed" if segments and ocr else "ocr" if ocr else "text","ocrPages":len(missing),"ocrEngine":"Tesseract English","ocrEmptyPages":len(missing)-len({int(x["location"].split()[2].rstrip(",")) for x in ocr})}
+
+def preview_pdf_page(raw,page):
+    """Render an already accepted PDF page for local visual comparison."""
+    if type(page) is not int or not 1<=page<=20:raise UnsupportedDocument("Invalid PDF preview page")
+    render=executable("pdftoppm")
+    if not render:raise UnsupportedDocument("Local PDF preview unavailable; download original")
+    reader=PdfReader(io.BytesIO(raw),strict=True)
+    if page>len(reader.pages):raise UnsupportedDocument("Page not in document")
+    with tempfile.TemporaryDirectory(prefix="tci-preview-") as tmp:
+        root=Path(tmp);source=root/"input.pdf";source.write_bytes(raw);prefix=root/"page"
+        run([render,"-f",str(page),"-l",str(page),"-r","120","-scale-to","1600","-png","-singlefile",str(source),str(prefix)],12)
+        p=prefix.with_suffix(".png")
+        if not p.is_file() or p.stat().st_size>2*1024*1024:raise UnsupportedDocument("Preview too large; download original")
+        raster=p.read_bytes();image_check(raster,"PNG");return raster

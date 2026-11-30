@@ -1,0 +1,13 @@
+{
+  "scope": "Actual local model, 28 untagged fictional documents, no interview answers; structural UAT only",
+  "candidateCriteria": 26,
+  "coveredWeight": 94.5,
+  "assessedScopeMean": 3.1666666666666665,
+  "canonicalCandidate": null,
+  "reviewedScore": null,
+  "productionLocked": true,
+  "statusCounts": {
+    "model_candidate": 26,
+    "operating_evidence_review_required": 2
+  }
+}

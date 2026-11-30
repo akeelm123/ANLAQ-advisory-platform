@@ -83,3 +83,7 @@ Run `python simple_preview.py --dashboard --enable-local-model --port 8781` or `
 ## v0.10.2 local OCR and parallel UAT
 
 See [local cohort architecture](LOCAL-COHORT-ARCHITECTURE.md) and [release checks](V0102-UAT-RELEASE.md). Launch the independent persistent fictional workspaces with `start-local-cohort.command`. Local English OCR supports PNG, JPEG and scanned PDFs after installation of Tesseract and Poppler. Remote access is not enabled.
+
+## v0.10.5 audit remediation
+
+See [UI/UX remediation release](V0105-UAT-RELEASE.md), [product context](PRODUCT.md) and [design system](DESIGN.md). The local launchers retain the existing model/OCR/SQLite stack. Use the new cohort path instead of reusing old vaults. Fictional UAT only; no public deployment.

@@ -5,9 +5,9 @@ from document_parser import UnsupportedDocument
 MAX_DASHBOARD_FILE=1024*1024
 MAX_DASHBOARD_BODY=1_450_000
 MAX_DASHBOARD_RESULT=4*1024*1024
-def parse_dashboard_document(filename,raw):
+def parse_dashboard_document(filename,raw,preview_page=None):
     if not isinstance(filename,str) or len(filename)>250 or not isinstance(raw,bytes) or not 0<len(raw)<=MAX_DASHBOARD_FILE:raise UnsupportedDocument("Dashboard preview file limit is 1 MiB")
-    payload=json.dumps({"filename":filename,"data":base64.b64encode(raw).decode()}).encode()
+    payload=json.dumps({"filename":filename,"data":base64.b64encode(raw).decode(),"previewPage":preview_page}).encode()
     try:
         p=subprocess.run([sys.executable,"-I",str(Path(__file__).with_name("dashboard_parser_worker.py"))],input=payload,capture_output=True,timeout=100,check=False)
         if p.returncode!=0 or len(p.stdout)>MAX_DASHBOARD_RESULT:raise UnsupportedDocument("Dashboard parser refused or exceeded resource limit")
