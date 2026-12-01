@@ -99,7 +99,7 @@
       "status": "in_progress",
       "deliverable": "D13",
       "owner": "Implementation team",
-      "evidence": "All-28 fictional blind assessor pack and comparison tooling prepared and tested; two independent human records and reconciliation outstanding.",
+      "evidence": "Blind assessment form owner-verified; independent records and reconciliation explicitly deferred by owner for progression. Not independently accepted.",
       "github_issue": null,
       "updated_at": "2026-12-01"
     },
@@ -154,7 +154,7 @@
       "status": "in_progress",
       "deliverable": "D07",
       "owner": "Implementation team",
-      "evidence": "Secure-handling baseline approved; local isolation and recovery tested; operational security acceptance outstanding.",
+      "evidence": "Allowlisted fictional preview package and owner-only cohort manifest/lock implemented; private source custody and independent operational assurance outstanding.",
       "github_issue": null,
       "updated_at": "2026-12-01"
     },
@@ -341,7 +341,7 @@
       "status": "in_progress",
       "deliverable": "D12",
       "owner": "Implementation team",
-      "evidence": "19 targeted regression tests passed, including 252 individual withholding cases and independent canonical/persona arithmetic. Two actual fictional model runs completed: 26 jointly scored anchors agree exactly; one withholding disagreement requires human reconciliation. Independent semantic calibration outstanding.",
+      "evidence": "19 targeted tests and two actual model repeatability runs completed; one withholding disagreement remains. Owner deferred independent calibration acceptance for progression.",
       "github_issue": null,
       "updated_at": "2026-12-01"
     },
@@ -363,7 +363,7 @@
       "status": "in_progress",
       "deliverable": "D12",
       "owner": "Implementation team",
-      "evidence": "Synthetic access, isolation and restart checks passed. Independent operational privacy/security acceptance outstanding.",
+      "evidence": "50 defensive service/API tests and standalone package browser/preflight passed; independent operational security and privacy acceptance outstanding.",
       "github_issue": null,
       "updated_at": "2026-12-01"
     },
@@ -374,7 +374,7 @@
       "status": "in_progress",
       "deliverable": "D13",
       "owner": "Implementation team",
-      "evidence": "Independent UAT scenarios and private record template prepared; scripted evidence, scoring, PDF/OCR, keyboard and mobile regression passed. Independent testers and actual screen-reader acceptance outstanding.",
+      "evidence": "Owner verified blind review form works; independent user and screen-reader acceptance deferred for progression, not passed.",
       "github_issue": null,
       "updated_at": "2026-12-01"
     },
@@ -396,7 +396,7 @@
       "status": "in_progress",
       "deliverable": "D11",
       "owner": "Implementation team",
-      "evidence": "Independent persistent local slots tested; private remote tester access not enabled.",
+      "evidence": "Portable local preview package tested on owner workstation; suitable for named testers' separate local setups after approval and preflight. No central private remote access provisioned.",
       "github_issue": null,
       "updated_at": "2026-12-01"
     },
@@ -685,7 +685,18 @@
         "Private authenticated multi-user access",
         "Concurrent inference assessment"
       ],
-      "approval_gate": "Priority 1 only: independent human calibration and UAT acceptance outstanding. Priority 2 paused until all three tasks close."
+      "approval_gate": "Owner authorised progression despite outstanding independent human acceptance; no closure inferred."
+    },
+    {
+      "version": "v0.10.7",
+      "title": "Private preview preparation",
+      "status": "complete",
+      "features": [
+        "Standalone fictional local package",
+        "50 defensive tests passed",
+        "Local AI/OCR runtime preflight and separate vaults"
+      ],
+      "approval_gate": "Engineering preparation only; named testers and independent operational assurance outstanding."
     },
     {
       "version": "v1.0",
@@ -749,6 +760,13 @@
       "status": "blocked",
       "date": null,
       "basis": "Not authorised; operational gates remain closed."
+    },
+    {
+      "id": "APR-008",
+      "item": "Priority 1 sequencing override",
+      "status": "approved",
+      "date": "2026-12-01",
+      "basis": "Owner explicitly authorised Priority 2 progression; independent calibration/UAT remain deferred, not accepted."
     }
   ],
   "warnings": [
@@ -757,6 +775,6 @@
     "No client evidence, credentials, detailed methodology or private tester information is included in this tracker.",
     "Pilot scores are provisional; complete canonical and production approval gates remain locked.",
     "Independent tester feedback, accessibility acceptance, private access and operational security/calibration remain outstanding.",
-    "Priority 1 calibration and UAT preparation underway; Priority 2 is paused until acceptance evidence is complete. Task closure stays 29/39."
+    "Priority 1 independent acceptance deferred by explicit owner override. Priority 2 fictional private preview engineering preparation underway. No real data or production release."
   ]
 }
