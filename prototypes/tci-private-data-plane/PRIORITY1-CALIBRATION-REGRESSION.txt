@@ -1,0 +1,24 @@
+test_calibration_workbook_three_cases (test_scoring.ScoringTests.test_calibration_workbook_three_cases) ... ok
+test_full_28_reviewed_anchors_and_personas (test_scoring.ScoringTests.test_full_28_reviewed_anchors_and_personas) ... ok
+test_missing_not_default_and_adverse (test_scoring.ScoringTests.test_missing_not_default_and_adverse) ... ok
+test_new_unreviewed_proposal_withholds_old (test_scoring.ScoringTests.test_new_unreviewed_proposal_withholds_old) ... ok
+test_review_and_sustained_evidence (test_scoring.ScoringTests.test_review_and_sustained_evidence) ... ok
+test_roles_and_default_disabled (test_scoring.ScoringTests.test_roles_and_default_disabled) ... ok
+test_supersession_and_new_validation (test_scoring.ScoringTests.test_supersession_and_new_validation) ... ok
+test_conflict_and_missing_never_imputed (test_draft_scoring.DraftScoringTests.test_conflict_and_missing_never_imputed) ... ok
+test_document_only_prepare_and_numeric_draft (test_draft_scoring.DraftScoringTests.test_document_only_prepare_and_numeric_draft) ... ok
+test_empty_and_full_canonical_distinction (test_draft_scoring.DraftScoringTests.test_empty_and_full_canonical_distinction) ... ok
+test_partial_persona_and_snapshot_no_canonical_claim (test_draft_scoring.DraftScoringTests.test_partial_persona_and_snapshot_no_canonical_claim) ... ok
+test_unequal_weights_and_stale_answer (test_draft_scoring.DraftScoringTests.test_unequal_weights_and_stale_answer) ... ok
+test_agreement_and_disagreement_are_not_consensus (test_calibration_review.CalibrationTests.test_agreement_and_disagreement_are_not_consensus) ... ok
+test_blank_or_same_assessor_rejected (test_calibration_review.CalibrationTests.test_blank_or_same_assessor_rejected) ... ok
+test_no_supported_claim_without_citations (test_calibration_review.CalibrationTests.test_no_supported_claim_without_citations) ... ok
+test_comparator_detects_withhold_and_source_disagreement (test_priority1_calibration.Priority1Tests.test_comparator_detects_withhold_and_source_disagreement) ... ok
+test_comparator_never_approves_and_rejects_invalid_records (test_priority1_calibration.Priority1Tests.test_comparator_never_approves_and_rejects_invalid_records) ... ok
+test_every_criterion_missing_conflict_unconfirmed_bad_reference (test_priority1_calibration.Priority1Tests.test_every_criterion_missing_conflict_unconfirmed_bad_reference) ... ok
+test_independent_weighted_oracle_every_lens (test_priority1_calibration.Priority1Tests.test_independent_weighted_oracle_every_lens) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 8.655s
+
+OK

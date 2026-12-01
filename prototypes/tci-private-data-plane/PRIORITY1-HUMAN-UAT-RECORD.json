@@ -1,0 +1,121 @@
+{
+  "scope": "Fictional independent UAT only; keep completed records private",
+  "testerRef": "",
+  "role": "",
+  "completedDate": null,
+  "independenceDeclared": false,
+  "scenarios": [
+    {
+      "id": "P1-U01",
+      "outcome": "NOT RUN",
+      "observation": "",
+      "issueId": "",
+      "severity": "",
+      "retestOutcome": "NOT RUN",
+      "evidenceRef": ""
+    },
+    {
+      "id": "P1-U02",
+      "outcome": "NOT RUN",
+      "observation": "",
+      "issueId": "",
+      "severity": "",
+      "retestOutcome": "NOT RUN",
+      "evidenceRef": ""
+    },
+    {
+      "id": "P1-U03",
+      "outcome": "NOT RUN",
+      "observation": "",
+      "issueId": "",
+      "severity": "",
+      "retestOutcome": "NOT RUN",
+      "evidenceRef": ""
+    },
+    {
+      "id": "P1-U04",
+      "outcome": "NOT RUN",
+      "observation": "",
+      "issueId": "",
+      "severity": "",
+      "retestOutcome": "NOT RUN",
+      "evidenceRef": ""
+    },
+    {
+      "id": "P1-U05",
+      "outcome": "NOT RUN",
+      "observation": "",
+      "issueId": "",
+      "severity": "",
+      "retestOutcome": "NOT RUN",
+      "evidenceRef": ""
+    },
+    {
+      "id": "P1-U06",
+      "outcome": "NOT RUN",
+      "observation": "",
+      "issueId": "",
+      "severity": "",
+      "retestOutcome": "NOT RUN",
+      "evidenceRef": ""
+    },
+    {
+      "id": "P1-U07",
+      "outcome": "NOT RUN",
+      "observation": "",
+      "issueId": "",
+      "severity": "",
+      "retestOutcome": "NOT RUN",
+      "evidenceRef": ""
+    },
+    {
+      "id": "P1-U08",
+      "outcome": "NOT RUN",
+      "observation": "",
+      "issueId": "",
+      "severity": "",
+      "retestOutcome": "NOT RUN",
+      "evidenceRef": ""
+    },
+    {
+      "id": "P1-U09",
+      "outcome": "NOT RUN",
+      "observation": "",
+      "issueId": "",
+      "severity": "",
+      "retestOutcome": "NOT RUN",
+      "evidenceRef": ""
+    },
+    {
+      "id": "P1-U10",
+      "outcome": "NOT RUN",
+      "observation": "",
+      "issueId": "",
+      "severity": "",
+      "retestOutcome": "NOT RUN",
+      "evidenceRef": ""
+    },
+    {
+      "id": "P1-U11",
+      "outcome": "NOT RUN",
+      "observation": "",
+      "issueId": "",
+      "severity": "",
+      "retestOutcome": "NOT RUN",
+      "evidenceRef": ""
+    },
+    {
+      "id": "P1-U12",
+      "outcome": "NOT RUN",
+      "observation": "",
+      "issueId": "",
+      "severity": "",
+      "retestOutcome": "NOT RUN",
+      "evidenceRef": ""
+    }
+  ],
+  "accessibilityDevice": "",
+  "screenReader": "",
+  "ownerAcceptance": "NOT RECORDED",
+  "ownerAcceptanceDate": null
+}
