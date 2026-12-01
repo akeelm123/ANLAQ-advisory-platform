@@ -99,7 +99,7 @@
       "status": "in_progress",
       "deliverable": "D13",
       "owner": "Implementation team",
-      "evidence": "Synthetic calibration fixtures and benchmark tested; cross-assessor and real-world calibration outstanding.",
+      "evidence": "All-28 fictional blind assessor pack and comparison tooling prepared and tested; two independent human records and reconciliation outstanding.",
       "github_issue": null,
       "updated_at": "2026-12-01"
     },
@@ -341,7 +341,7 @@
       "status": "in_progress",
       "deliverable": "D12",
       "owner": "Implementation team",
-      "evidence": "Actual local model benchmark passed (26/28 candidate criteria, 94.5% weight); independent calibration outstanding.",
+      "evidence": "19 targeted regression tests passed, including all 28 criteria x 9 withholding cases and independent canonical/persona arithmetic. Actual model repeatability diagnostic running; independent semantic calibration outstanding.",
       "github_issue": null,
       "updated_at": "2026-12-01"
     },
@@ -374,7 +374,7 @@
       "status": "in_progress",
       "deliverable": "D13",
       "owner": "Implementation team",
-      "evidence": "Controlled local UAT ready; independent testers, screen-reader acceptance and external private access outstanding.",
+      "evidence": "Independent UAT scenarios and private record template prepared; scripted evidence, scoring, PDF/OCR, keyboard and mobile regression passed. Independent testers and actual screen-reader acceptance outstanding.",
       "github_issue": null,
       "updated_at": "2026-12-01"
     },
@@ -678,14 +678,14 @@
     {
       "version": "v0.10.6",
       "title": "Independent UAT acceptance",
-      "status": "planned",
+      "status": "in_progress",
       "features": [
         "Independent tester feedback",
         "Full accessibility acceptance",
         "Private authenticated multi-user access",
         "Concurrent inference assessment"
       ],
-      "approval_gate": "Independent acceptance evidence required; no public application deployment."
+      "approval_gate": "Priority 1 only: independent human calibration and UAT acceptance outstanding. Priority 2 paused until all three tasks close."
     },
     {
       "version": "v1.0",
@@ -756,6 +756,7 @@
     "Application source changes remain on prototyping; this public page publishes programme status metadata only, not the application or evidence.",
     "No client evidence, credentials, detailed methodology or private tester information is included in this tracker.",
     "Pilot scores are provisional; complete canonical and production approval gates remain locked.",
-    "Independent tester feedback, accessibility acceptance, private access and operational security/calibration remain outstanding."
+    "Independent tester feedback, accessibility acceptance, private access and operational security/calibration remain outstanding.",
+    "Priority 1 calibration and UAT preparation underway; Priority 2 is paused until acceptance evidence is complete. Task closure stays 29/39."
   ]
 }
