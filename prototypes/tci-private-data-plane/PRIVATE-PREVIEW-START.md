@@ -1,0 +1,11 @@
+# ANLAQ TCI™ — private fictional preview v0.10.7
+
+This package is intended for separately authorised testers on their own Mac. It does not connect to the owner's computer or create a cloud account. No remote listener, shared vault, real client evidence, model weights, passwords or secrets included. Do not distribute until the owner confirms named testers and source/IP disclosure. Public GitHub Pages remains status-only.
+
+1. Confirm Apple Silicon Mac, supported OS, Python 3.12, local Ollama GPT-OSS 20B and Tesseract/Poppler installed. Use a dedicated Python virtual environment outside the package with requirements-tested-lock.txt. Download dependencies/model only from authorised official sources; no automated installation is performed by the launcher. A locally installed model is required, not OpenAI/cloud inference.
+2. Verify the package SHA-256 manifest digest against the owner's separately communicated value. Hash integrity is not a signature or proof of supply-chain security. Reject any unexpected files or mismatches.
+3. Set TCI_PYTHON to the tested Python 3.12 environment, then open start-private-preview.command. The preflight checks package hashes, package versions, local model and OCR. It stops on failure, rather than exposing a service or sending evidence elsewhere.
+4. Choose your unique cohort passphrase. On initial launch the terminal prints two individual fictional tester URLs and assessor credentials. Keep these privately. On restart the same credentials remain; URLs may change. Each slot uses separate encrypted checkpoints, one local model service. Stop the launcher to stop its workers. Never share the vault master passphrase.
+5. Use fictional documents only. Report issues and compare approved redacted status/synthetic results privately; never commit completed user records, credentials, machine information or vaults.
+
+Current limits: no live shared central remote workspace; no production-grade malware assurance, independent security certification, FileVault acceptance, or real-world calibration. Named testers and explicit private network/identity route are needed before any central access. Do not bind to LAN, open router ports, tunnel or expose Ollama.

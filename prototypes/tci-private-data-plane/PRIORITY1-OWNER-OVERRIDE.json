@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-01",
+  "status": "owner_authorised_progression_with_deferred_acceptance",
+  "basis": "Owner verified the blind review form works and explicitly authorised moving on despite outstanding independent human assessor records.",
+  "scope": "Priority 2 fictional local UAT preparation only.",
+  "independentCalibrationPassed": false,
+  "independentUatPassed": false,
+  "productionAuthorised": false,
+  "remaining": ["Two independent assessor records and Q28 reconciliation", "Atlas rounding and real-world calibration decisions", "Independent human usability and screen-reader acceptance"],
+  "note": "Override waives sequencing, not the evidence requirements or production gate."
+}

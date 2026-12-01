@@ -1,5 +1,5 @@
 """Launch independent encrypted fictional UAT slots, with shared local inference."""
-import argparse, base64, getpass, hashlib, hmac, json, os, secrets, signal, subprocess, sys, time
+import argparse, base64, fcntl, stat, getpass, hashlib, hmac, json, os, secrets, signal, subprocess, sys, time
 from pathlib import Path
 
 def derive(master,salt,slot):
@@ -17,6 +17,17 @@ def worker(root,master,salt,slot,initialize,port=0):
     except BaseException:
         p.terminate();p.wait();raise
 
+def read_manifest(path):
+    fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW)
+    try:
+        st=os.fstat(fd)
+        if not stat.S_ISREG(st.st_mode) or st.st_uid!=os.getuid() or st.st_mode&0o077 or st.st_size>4096:raise ValueError("Owner-only cohort manifest required")
+        with os.fdopen(fd,"r",closefd=False) as f:config=json.load(f)
+    finally:os.close(fd)
+    slots=config.get("slots");salt=config.get("salt")
+    if set(config)!={"salt","slots"} or not isinstance(salt,str) or len(salt)!=64 or len(bytes.fromhex(salt))!=32 or not isinstance(slots,list) or not 2<=len(slots)<=4 or slots!=[f"tester-{i:02d}" for i in range(1,len(slots)+1)]:raise ValueError("Invalid cohort manifest")
+    return config
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--data-dir",required=True);p.add_argument("--initialize",action="store_true");p.add_argument("--slots",type=int,choices=range(2,5),default=2);p.add_argument("--confirm-synthetic",action="store_true")
@@ -32,7 +43,13 @@ def main():
         if master!=getpass.getpass("Confirm passphrase: "):raise ValueError("Passphrases differ")
         config={"salt":secrets.token_hex(32),"slots":[f"tester-{i:02d}" for i in range(1,a.slots+1)]}
         with os.fdopen(os.open(manifest,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600),"w") as f:json.dump(config,f)
-    else:config=json.loads(manifest.read_text())
+    else:config=read_manifest(manifest)
+    lock=os.open(root/"cohort.lock",os.O_RDWR|os.O_CREAT|os.O_NOFOLLOW,0o600)
+    try:
+        st=os.fstat(lock)
+        if not stat.S_ISREG(st.st_mode) or st.st_uid!=os.getuid() or st.st_mode&0o077:raise ValueError("Owner-only cohort lock required")
+        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    except BaseException:os.close(lock);raise
     running=[]
     signal.signal(signal.SIGTERM,lambda *_:sys.exit(0))
     try:
@@ -47,4 +64,5 @@ def main():
         for child in running:
             if child.poll() is None:child.terminate()
         for child in running:child.wait()
+        os.close(lock)
 if __name__=="__main__":main()

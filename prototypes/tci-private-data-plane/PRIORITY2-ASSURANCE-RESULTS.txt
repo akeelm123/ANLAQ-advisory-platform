@@ -1,0 +1,55 @@
+test_allowlisted_build_and_integrity (test_private_preview_package.PrivatePreviewTests.test_allowlisted_build_and_integrity) ... ok
+test_manifest_permissions_and_fixed_slots (test_private_preview_package.PrivatePreviewTests.test_manifest_permissions_and_fixed_slots) ... ok
+test_atomic_failure_preserves_prior_checkpoint (test_local_store.LocalStoreTests.test_atomic_failure_preserves_prior_checkpoint) ... ok
+test_directory_and_file_modes (test_local_store.LocalStoreTests.test_directory_and_file_modes) ... ok
+test_expired_checkpoint_stays_locked (test_local_store.LocalStoreTests.test_expired_checkpoint_stays_locked) ... ok
+test_no_overwrite_and_duplicate_roles (test_local_store.LocalStoreTests.test_no_overwrite_and_duplicate_roles) ... ok
+test_restart_recovery_named_accounts_and_no_session_restore (test_local_store.LocalStoreTests.test_restart_recovery_named_accounts_and_no_session_restore) ... ok
+test_restore_backup_into_new_vault (test_local_store.LocalStoreTests.test_restore_backup_into_new_vault) ... ok
+test_revoke_persists_and_backup_no_overwrite (test_local_store.LocalStoreTests.test_revoke_persists_and_backup_no_overwrite) ... ok
+test_second_instance_and_wrong_passphrase (test_local_store.LocalStoreTests.test_second_instance_and_wrong_passphrase) ... ok
+test_upgrade_v092_checkpoint_preserves_source_and_adds_matching_schema (test_local_store.LocalStoreTests.test_upgrade_v092_checkpoint_preserves_source_and_adds_matching_schema) ... ok
+test_upgrade_v093_checkpoint_adds_intake_ledger_without_inventing_scan (test_local_store.LocalStoreTests.test_upgrade_v093_checkpoint_adds_intake_ledger_without_inventing_scan) ... ok
+test_offline_rotation_preserves_role_and_revokes_sessions (test_local_account_admin.AccountMaintenanceTests.test_offline_rotation_preserves_role_and_revokes_sessions) ... ok
+test_exact_checkpoint_and_rollback_guard (test_checkpoint_receipt.ReceiptTests.test_exact_checkpoint_and_rollback_guard) ... ok
+test_expired_inventory_read_only_and_no_restore (test_retention_review.RetentionReviewTests.test_expired_inventory_read_only_and_no_restore) ... ok
+test_archive_authentication_and_keys (test_pilot_storage.PilotStorageTests.test_archive_authentication_and_keys) ... ok
+test_expiry_and_confirmation (test_pilot_storage.PilotStorageTests.test_expiry_and_confirmation) ... ok
+test_integrated_aurora_recovery (test_pilot_storage.PilotStorageTests.test_integrated_aurora_recovery) ... ok
+test_methodology_and_independent_keys (test_pilot_storage.PilotStorageTests.test_methodology_and_independent_keys) ... ok
+test_no_overwrite_and_revoked_membership_preserved (test_pilot_storage.PilotStorageTests.test_no_overwrite_and_revoked_membership_preserved) ... ok
+test_recovery_round_trip_and_sessions_stripped (test_pilot_storage.PilotStorageTests.test_recovery_round_trip_and_sessions_stripped) ... ok
+test_local_evidence_never_approves_production (test_production_gate.ProductionGateTests.test_local_evidence_never_approves_production) ... ok
+test_signed_private_attestation_evidence_binding (test_production_gate.ProductionGateTests.test_signed_private_attestation_evidence_binding) ... ok
+test_child_parser_four_formats_preserves_exact_locations (test_intake_assurance.IntakeTests.test_child_parser_four_formats_preserves_exact_locations) ... ok
+test_child_timeout_fail_closed (test_intake_assurance.IntakeTests.test_child_timeout_fail_closed) ... ok
+test_default_not_scanned_never_clean (test_intake_assurance.IntakeTests.test_default_not_scanned_never_clean) ... ok
+test_parser_refusal_records_digest_only (test_intake_assurance.IntakeTests.test_parser_refusal_records_digest_only) ... ok
+test_scanner_adapter_not_installed (test_intake_assurance.IntakeTests.test_scanner_adapter_not_installed) ... ok
+test_signature_freshness_candidate_policy (test_intake_assurance.IntakeTests.test_signature_freshness_candidate_policy) ... ok
+test_strict_cannot_accept_old_unscanned_quarantine (test_intake_assurance.IntakeTests.test_strict_cannot_accept_old_unscanned_quarantine) ... ok
+test_strict_scan_mock_outcomes_fail_closed (test_intake_assurance.IntakeTests.test_strict_scan_mock_outcomes_fail_closed) ... ok
+test_persistent_routes_role_scope_and_checkpoint_failure (test_dashboard_api.DashboardAPITests.test_persistent_routes_role_scope_and_checkpoint_failure) ... ok
+test_two_isolated_persistent_workspaces (test_cohort_parallel.CohortTests.test_two_isolated_persistent_workspaces) ... ok
+test01_auth_and_assessment_isolation (test_api.APITest.test01_auth_and_assessment_isolation) ... ok
+test02_origin_and_role_gates (test_api.APITest.test02_origin_and_role_gates) ... ok
+test03_full_workflow (test_api.APITest.test03_full_workflow) ... ok
+test04_logout_revokes_token (test_api.APITest.test04_logout_revokes_token) ... ok
+test05_extraction_review_and_provenance (test_api.APITest.test05_extraction_review_and_provenance) ... ok
+test06_missing_fields_return_not_accept (test_api.APITest.test06_missing_fields_return_not_accept) ... ok
+test07_supported_document_formats_end_to_end (test_api.APITest.test07_supported_document_formats_end_to_end) ... ok
+test08_interview_api_role_isolation_and_followups (test_api.APITest.test08_interview_api_role_isolation_and_followups) ... ok
+test09_validation_integration (test_api.APITest.test09_validation_integration) ... ok
+test10_pilot_scoring_disabled_by_default (test_api.APITest.test10_pilot_scoring_disabled_by_default) ... ok
+test11_executive_decision_workflow (test_api.APITest.test11_executive_decision_workflow) ... ok
+test12_reassessment_workflow (test_api.APITest.test12_reassessment_workflow) ... ok
+test13_evidence_matching_human_link (test_api.APITest.test13_evidence_matching_human_link) ... ok
+test_checkpoint_failure_not_acknowledged (test_local_api.LocalAPITests.test_checkpoint_failure_not_acknowledged) ... ok
+test_port_collision_uses_free_loopback_port (test_local_api.LocalAPITests.test_port_collision_uses_free_loopback_port) ... ok
+test_restart_and_role_revocation (test_local_api.LocalAPITests.test_restart_and_role_revocation) ... ok
+test_strict_intake_refusal_persists_without_document (test_local_api.LocalAPITests.test_strict_intake_refusal_persists_without_document) ... ok
+
+----------------------------------------------------------------------
+Ran 50 tests in 9.875s
+
+OK
