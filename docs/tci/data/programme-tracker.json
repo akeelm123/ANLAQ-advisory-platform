@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "programme": "ANLAQ TCI™",
-  "baseline_date": "2026-11-26",
-  "source_of_truth": "This committed tracker reflects verified repository artefacts and expressly identified prior conversation approvals. It is not a live work session feed.",
+  "baseline_date": "2026-12-01",
+  "source_of_truth": "Verified programme status from prototyping release 28b7164. Public status metadata only; operational and production gates remain separate.",
   "phases": [
     {
       "id": "phase-1",
@@ -33,9 +33,9 @@
       "status": "complete",
       "deliverable": "D01",
       "owner": "ANLAQ project",
-      "evidence": "Source documents supplied and previously examined; source documents not committed to this repository",
+      "evidence": "Source materials collected; originals not published.",
       "github_issue": null,
-      "updated_at": "2026-11-26"
+      "updated_at": "2026-12-01"
     },
     {
       "id": "1.2",
@@ -44,9 +44,9 @@
       "status": "approved",
       "deliverable": "D02",
       "owner": "ANLAQ project",
-      "evidence": "Approved in ANLAQ project discussion; decision records not yet committed",
+      "evidence": "Owner-approved working methodology reconciliation; reconstructed register approval record committed.",
       "github_issue": null,
-      "updated_at": "2026-11-26"
+      "updated_at": "2026-12-01"
     },
     {
       "id": "1.3",
@@ -55,9 +55,9 @@
       "status": "approved",
       "deliverable": "D02",
       "owner": "ANLAQ project",
-      "evidence": "Approved in ANLAQ project discussion",
+      "evidence": "Owner-approved methodology decisions; working baseline unchanged.",
       "github_issue": null,
-      "updated_at": "2026-11-26"
+      "updated_at": "2026-12-01"
     },
     {
       "id": "1.4",
@@ -66,372 +66,372 @@
       "status": "approved",
       "deliverable": "D03",
       "owner": "ANLAQ project",
-      "evidence": "User reviewed and approved in conversation; binary file not committed",
+      "evidence": "Reconstructed register v1.0-rc.1 approved for working baseline (TCI-MER-APR-002).",
       "github_issue": null,
-      "updated_at": "2026-11-26"
+      "updated_at": "2026-12-01"
     },
     {
       "id": "1.5",
       "title": "Evidence Validation Specification v1.0",
       "phase": "phase-1",
-      "status": "in_progress",
+      "status": "approved",
       "deliverable": "D04",
       "owner": "Implementation team",
-      "evidence": "Cross-criterion draft implemented; criterion-level rules and approved register reconciliation outstanding. prototypes/tci-evidence-workbench/VALIDATION_SPEC_DRAFT.md",
+      "evidence": "Validation specification and secure handling design approved as working baselines (TCI-EVS-SEH-APR-001).",
       "github_issue": null,
-      "updated_at": "2026-11-26"
+      "updated_at": "2026-12-01"
     },
     {
       "id": "1.6",
       "title": "Scoring and decision specification",
       "phase": "phase-1",
-      "status": "planned",
+      "status": "complete",
       "deliverable": "D05",
       "owner": "Implementation team",
-      "evidence": "Scoring remains pilot pending calibration",
+      "evidence": "Restricted scoring and executive decision specifications implemented; synthetic candidate approvals v0.5/v0.6.",
       "github_issue": null,
-      "updated_at": "2026-11-26"
+      "updated_at": "2026-12-01"
     },
     {
       "id": "1.7",
       "title": "Pilot calibration",
       "phase": "phase-1",
-      "status": "planned",
+      "status": "in_progress",
       "deliverable": "D13",
       "owner": "Implementation team",
-      "evidence": "Requires documented test evidence",
+      "evidence": "Synthetic calibration fixtures and benchmark tested; cross-assessor and real-world calibration outstanding.",
       "github_issue": null,
-      "updated_at": "2026-11-26"
+      "updated_at": "2026-12-01"
     },
     {
       "id": "2.1",
       "title": "Functional requirements",
       "phase": "phase-2",
-      "status": "planned",
+      "status": "complete",
       "deliverable": "D06",
       "owner": "Implementation team",
-      "evidence": "",
+      "evidence": "Working product requirements documented for fictional UAT.",
       "github_issue": null,
-      "updated_at": "2026-11-26"
+      "updated_at": "2026-12-01"
     },
     {
       "id": "2.2",
       "title": "Agentic architecture",
       "phase": "phase-2",
-      "status": "planned",
+      "status": "complete",
       "deliverable": "D07",
       "owner": "Implementation team",
-      "evidence": "",
+      "evidence": "Local workstation architecture selected and implemented; no hosting deployment.",
       "github_issue": null,
-      "updated_at": "2026-11-26"
+      "updated_at": "2026-12-01"
     },
     {
       "id": "2.3",
       "title": "Data and evidence model",
       "phase": "phase-2",
-      "status": "in_progress",
+      "status": "complete",
       "deliverable": "D08",
       "owner": "Implementation team",
-      "evidence": "Beta.1 scope, request records, evidence model and versioned snapshot replay; production data model outstanding. See prototypes/tci-evidence-workbench/ACCEPTANCE-v0.1.md",
+      "evidence": "Evidence-first data model and isolated assessment persistence implemented for UAT.",
       "github_issue": null,
-      "updated_at": "2026-11-26"
+      "updated_at": "2026-12-01"
     },
     {
       "id": "2.4",
       "title": "Agent roles and responsibilities",
       "phase": "phase-2",
-      "status": "planned",
+      "status": "complete",
       "deliverable": "D09",
       "owner": "Implementation team",
-      "evidence": "",
+      "evidence": "Assessor roles, human review and AI assistance defined for synthetic workflow.",
       "github_issue": null,
-      "updated_at": "2026-11-26"
+      "updated_at": "2026-12-01"
     },
     {
       "id": "2.5",
       "title": "Security and IP protection",
       "phase": "phase-2",
-      "status": "planned",
+      "status": "in_progress",
       "deliverable": "D07",
       "owner": "Implementation team",
-      "evidence": "",
+      "evidence": "Secure-handling baseline approved; local isolation and recovery tested; operational security acceptance outstanding.",
       "github_issue": null,
-      "updated_at": "2026-11-26"
+      "updated_at": "2026-12-01"
     },
     {
       "id": "2.6",
       "title": "Human oversight and approval controls",
       "phase": "phase-2",
-      "status": "in_progress",
+      "status": "complete",
       "deliverable": "D07",
       "owner": "Implementation team",
-      "evidence": "Local alpha independent review gates tested; authenticated roles and secure audit outstanding. prototypes/tci-evidence-workbench/core.test.cjs",
+      "evidence": "Human oversight, reviewed findings and score withholding implemented for UAT; independent acceptance remains gated.",
       "github_issue": null,
-      "updated_at": "2026-11-26"
+      "updated_at": "2026-12-01"
     },
     {
       "id": "3.1",
       "title": "Assessment workspace and scope definition",
       "phase": "phase-3",
-      "status": "in_progress",
+      "status": "complete",
       "deliverable": "v0.1",
       "owner": "Implementation team",
-      "evidence": "Beta.1 scope captures title, decision, exclusions, period and owner; tested. See prototypes/tci-evidence-workbench/ACCEPTANCE-v0.1.md",
+      "evidence": "v0.1 synthetic scope and assessment workspace accepted.",
       "github_issue": null,
-      "updated_at": "2026-11-26"
+      "updated_at": "2026-12-01"
     },
     {
       "id": "3.2",
       "title": "Evidence collection and upload",
       "phase": "phase-3",
-      "status": "in_progress",
+      "status": "complete",
       "deliverable": "v0.1",
       "owner": "Implementation team",
-      "evidence": "Beta.1 provisional 21-item request checklist, status tracking and synthetic file digest capture; secure storage and authoritative coverage outstanding. See prototypes/tci-evidence-workbench/ACCEPTANCE-v0.1.md",
+      "evidence": "Guided optional evidence, mass upload, original review and wizard implemented and tested.",
       "github_issue": null,
-      "updated_at": "2026-11-26"
+      "updated_at": "2026-12-01"
     },
     {
       "id": "3.3",
       "title": "Document extraction and classification",
       "phase": "phase-3",
-      "status": "planned",
+      "status": "complete",
       "deliverable": "v0.2",
       "owner": "Implementation team",
-      "evidence": "",
+      "evidence": "v0.2 synthetic extraction accepted; local English OCR and PDF comparison tested.",
       "github_issue": null,
-      "updated_at": "2026-11-26"
+      "updated_at": "2026-12-01"
     },
     {
       "id": "3.4",
       "title": "Evidence-to-criteria mapping",
       "phase": "phase-3",
-      "status": "in_progress",
+      "status": "complete",
       "deliverable": "v0.2",
       "owner": "Implementation team",
-      "evidence": "Beta.1 provisional dimension-linked request capture; approved mappings not reconciled. See prototypes/tci-evidence-workbench/ACCEPTANCE-v0.1.md",
+      "evidence": "Automatic candidate evidence mapping and provenance implemented; human verification retained.",
       "github_issue": null,
-      "updated_at": "2026-11-26"
+      "updated_at": "2026-12-01"
     },
     {
       "id": "3.5",
       "title": "Intelligent stakeholder interviews",
       "phase": "phase-3",
-      "status": "planned",
+      "status": "complete",
       "deliverable": "v0.3",
       "owner": "Implementation team",
-      "evidence": "",
+      "evidence": "v0.3 synthetic interview candidate accepted; progress and evidence context improved.",
       "github_issue": null,
-      "updated_at": "2026-11-26"
+      "updated_at": "2026-12-01"
     },
     {
       "id": "3.6",
       "title": "Evidence validation and triangulation",
       "phase": "phase-3",
-      "status": "in_progress",
+      "status": "complete",
       "deliverable": "v0.4",
       "owner": "Implementation team",
-      "evidence": "Preliminary structural checks; approved validation specification outstanding. prototypes/tci-evidence-workbench/core.js",
+      "evidence": "v0.4 synthetic validation and triangulation candidate accepted.",
       "github_issue": null,
-      "updated_at": "2026-11-26"
+      "updated_at": "2026-12-01"
     },
     {
       "id": "3.7",
       "title": "Contradiction and evidence gap detection",
       "phase": "phase-3",
-      "status": "in_progress",
+      "status": "complete",
       "deliverable": "v0.4",
       "owner": "Implementation team",
-      "evidence": "Manual contradiction/gap recording and review blocking; automated detection outstanding. prototypes/tci-evidence-workbench/core.test.cjs",
+      "evidence": "Evidence gaps, discrepancies and withheld findings represented within synthetic assessment.",
       "github_issue": null,
-      "updated_at": "2026-11-26"
+      "updated_at": "2026-12-01"
     },
     {
       "id": "3.8",
       "title": "TCI scoring engine",
       "phase": "phase-3",
-      "status": "planned",
+      "status": "complete",
       "deliverable": "v0.5",
       "owner": "Implementation team",
-      "evidence": "",
+      "evidence": "v0.5 restricted scoring candidate accepted; v0.10.5 live local model benchmark passed; production score withheld.",
       "github_issue": null,
-      "updated_at": "2026-11-26"
+      "updated_at": "2026-12-01"
     },
     {
       "id": "3.9",
       "title": "Executive dashboard and radar",
       "phase": "phase-3",
-      "status": "planned",
+      "status": "complete",
       "deliverable": "v0.5",
       "owner": "Implementation team",
-      "evidence": "",
+      "evidence": "Executive scorecard, profile and decision-focused dashboard tested for UAT.",
       "github_issue": null,
-      "updated_at": "2026-11-26"
+      "updated_at": "2026-12-01"
     },
     {
       "id": "3.10",
       "title": "Business value realisation assessment",
       "phase": "phase-3",
-      "status": "planned",
+      "status": "complete",
       "deliverable": "v0.5",
       "owner": "Implementation team",
-      "evidence": "",
+      "evidence": "Business value criterion tasks and evidence-linked measures implemented in synthetic workflow.",
       "github_issue": null,
-      "updated_at": "2026-11-26"
+      "updated_at": "2026-12-01"
     },
     {
       "id": "3.11",
       "title": "Recommendations and decision engine",
       "phase": "phase-3",
-      "status": "planned",
+      "status": "complete",
       "deliverable": "v0.6",
       "owner": "Implementation team",
-      "evidence": "",
+      "evidence": "v0.6 decision support accepted; prioritized measurable action plans and preserved edits tested.",
       "github_issue": null,
-      "updated_at": "2026-11-26"
+      "updated_at": "2026-12-01"
     },
     {
       "id": "3.12",
       "title": "Executive assessment report",
       "phase": "phase-3",
-      "status": "planned",
+      "status": "complete",
       "deliverable": "v0.6",
       "owner": "Implementation team",
-      "evidence": "",
+      "evidence": "Executive summary and provisional CSV/PDF outputs tested.",
       "github_issue": null,
-      "updated_at": "2026-11-26"
+      "updated_at": "2026-12-01"
     },
     {
       "id": "3.13",
       "title": "Reassessment and historical comparison",
       "phase": "phase-3",
-      "status": "planned",
+      "status": "complete",
       "deliverable": "v0.7",
       "owner": "Implementation team",
-      "evidence": "",
+      "evidence": "v0.7 synthetic reassessment accepted; action edits retained across updates.",
       "github_issue": null,
-      "updated_at": "2026-11-26"
+      "updated_at": "2026-12-01"
     },
     {
       "id": "4.1",
       "title": "Functional testing",
       "phase": "phase-4",
-      "status": "in_progress",
+      "status": "complete",
       "deliverable": "D12",
       "owner": "Implementation team",
-      "evidence": "19/19 automated controls and synthetic browser smoke passed, including restore; integrated test pack outstanding. See prototypes/tci-evidence-workbench/ACCEPTANCE-v0.1.md",
+      "evidence": "v0.10.5: 322 service tests and 21 API/integration tests passed; overlapping tests not summed.",
       "github_issue": null,
-      "updated_at": "2026-11-26"
+      "updated_at": "2026-12-01"
     },
     {
       "id": "4.2",
       "title": "AI extraction accuracy testing",
       "phase": "phase-4",
-      "status": "planned",
+      "status": "complete",
       "deliverable": "D12",
       "owner": "Implementation team",
-      "evidence": "",
+      "evidence": "Synthetic extraction benchmark and actual local OCR/PDF preview passed; not real-world accuracy certification.",
       "github_issue": null,
-      "updated_at": "2026-11-26"
+      "updated_at": "2026-12-01"
     },
     {
       "id": "4.3",
       "title": "Scoring and calibration testing",
       "phase": "phase-4",
-      "status": "planned",
+      "status": "in_progress",
       "deliverable": "D12",
       "owner": "Implementation team",
-      "evidence": "",
+      "evidence": "Actual local model benchmark passed (26/28 candidate criteria, 94.5% weight); independent calibration outstanding.",
       "github_issue": null,
-      "updated_at": "2026-11-26"
+      "updated_at": "2026-12-01"
     },
     {
       "id": "4.4",
       "title": "Project Aurora end-to-end pilot",
       "phase": "phase-4",
-      "status": "planned",
+      "status": "complete",
       "deliverable": "D13",
       "owner": "Implementation team",
-      "evidence": "",
+      "evidence": "Owner approved integrated synthetic Aurora candidate v0.9.0-alpha.1.",
       "github_issue": null,
-      "updated_at": "2026-11-26"
+      "updated_at": "2026-12-01"
     },
     {
       "id": "4.5",
       "title": "Security and privacy testing",
       "phase": "phase-4",
-      "status": "planned",
+      "status": "in_progress",
       "deliverable": "D12",
       "owner": "Implementation team",
-      "evidence": "",
+      "evidence": "Synthetic access, isolation and restart checks passed. Independent operational privacy/security acceptance outstanding.",
       "github_issue": null,
-      "updated_at": "2026-11-26"
+      "updated_at": "2026-12-01"
     },
     {
       "id": "4.6",
       "title": "User acceptance testing",
       "phase": "phase-4",
-      "status": "planned",
+      "status": "in_progress",
       "deliverable": "D13",
       "owner": "Implementation team",
-      "evidence": "",
+      "evidence": "Controlled local UAT ready; independent testers, screen-reader acceptance and external private access outstanding.",
       "github_issue": null,
-      "updated_at": "2026-11-26"
+      "updated_at": "2026-12-01"
     },
     {
       "id": "5.1",
       "title": "Development environment",
       "phase": "phase-5",
-      "status": "in_progress",
+      "status": "complete",
       "deliverable": "D11",
       "owner": "Implementation team",
-      "evidence": "Local beta.1 workspace and repeatable synthetic tests; managed environment outstanding. See prototypes/tci-evidence-workbench/ACCEPTANCE-v0.1.md",
+      "evidence": "Local development and repeatable UAT launches validated.",
       "github_issue": null,
-      "updated_at": "2026-11-26"
+      "updated_at": "2026-12-01"
     },
     {
       "id": "5.2",
       "title": "Private preview environment",
       "phase": "phase-5",
-      "status": "planned",
+      "status": "in_progress",
       "deliverable": "D11",
       "owner": "Implementation team",
-      "evidence": "",
+      "evidence": "Independent persistent local slots tested; private remote tester access not enabled.",
       "github_issue": null,
-      "updated_at": "2026-11-26"
+      "updated_at": "2026-12-01"
     },
     {
       "id": "5.3",
       "title": "Pilot release",
       "phase": "phase-5",
-      "status": "planned",
+      "status": "in_progress",
       "deliverable": "v0.9",
       "owner": "Implementation team",
-      "evidence": "",
+      "evidence": "Synthetic v0.9 accepted; v0.10.5 local UAT implemented. Wider private pilot acceptance pending.",
       "github_issue": null,
-      "updated_at": "2026-11-26"
+      "updated_at": "2026-12-01"
     },
     {
       "id": "5.4",
       "title": "Production readiness review",
       "phase": "phase-5",
-      "status": "planned",
+      "status": "blocked",
       "deliverable": "D14",
       "owner": "Implementation team",
-      "evidence": "",
+      "evidence": "Production readiness engineering report exists; independent operational gates not accepted.",
       "github_issue": null,
-      "updated_at": "2026-11-26"
+      "updated_at": "2026-12-01"
     },
     {
       "id": "5.5",
       "title": "Production deployment",
       "phase": "phase-5",
-      "status": "planned",
+      "status": "blocked",
       "deliverable": "v1.0",
       "owner": "Implementation team",
-      "evidence": "",
+      "evidence": "Production deployment explicitly not authorised; no public application deployment.",
       "github_issue": null,
-      "updated_at": "2026-11-26"
+      "updated_at": "2026-12-01"
     },
     {
       "id": "5.6",
@@ -440,9 +440,20 @@
       "status": "planned",
       "deliverable": "v1.0",
       "owner": "Implementation team",
-      "evidence": "",
+      "evidence": "Post-release monitoring after approved production release.",
       "github_issue": null,
-      "updated_at": "2026-11-26"
+      "updated_at": "2026-12-01"
+    },
+    {
+      "id": "3.14",
+      "title": "UI/UX audit remediation",
+      "phase": "phase-3",
+      "status": "complete",
+      "deliverable": "v0.10.5",
+      "owner": "Implementation team",
+      "evidence": "20 audit findings addressed in controlled local UAT; 29 to 9 raw design detector warnings; outstanding independent accessibility and usability acceptance.",
+      "github_issue": null,
+      "updated_at": "2026-12-01"
     }
   ],
   "deliverables": [
@@ -451,105 +462,105 @@
       "title": "Core methodology IP",
       "version": "Original",
       "status": "collected",
-      "notes": "Not checked into this repository"
+      "notes": "Original source documents collected; not published."
     },
     {
       "id": "D02",
       "title": "Methodology decisions",
       "version": "v1.0",
       "status": "approved",
-      "notes": "Approved in project conversation; formal record to be added"
+      "notes": "Working methodology decisions approved."
     },
     {
       "id": "D03",
       "title": "Master Evidence Register",
-      "version": "v1.0",
+      "version": "v1.0-reconstructed-rc.1",
       "status": "approved",
-      "notes": "Approved in project conversation; file to be added after controlled IP decision"
+      "notes": "Reconstructed working baseline approved."
     },
     {
       "id": "D04",
       "title": "Evidence Validation Specification",
-      "version": "v1.0",
-      "status": "in_progress",
-      "notes": "Draft common controls; approved register and criterion-level validation outstanding."
+      "version": "v1.0-rc.1",
+      "status": "approved",
+      "notes": "Working validation and secure handling specifications approved."
     },
     {
       "id": "D05",
       "title": "Scoring and Decision Specification",
-      "version": "v1.0",
-      "status": "planned",
-      "notes": ""
+      "version": "v0.5/v0.6",
+      "status": "complete",
+      "notes": "Restricted synthetic scoring and decision support implemented; real-world calibration pending."
     },
     {
       "id": "D06",
       "title": "Functional Requirements",
-      "version": "v1.0",
-      "status": "planned",
-      "notes": ""
+      "version": "v0.10.5",
+      "status": "complete",
+      "notes": "Product requirements documented for UAT."
     },
     {
       "id": "D07",
       "title": "Solution Architecture",
-      "version": "v1.0",
-      "status": "planned",
-      "notes": ""
+      "version": "Local architecture",
+      "status": "complete",
+      "notes": "Local UAT configuration approved; production architecture and operational acceptance separate."
     },
     {
       "id": "D08",
       "title": "Data Model",
-      "version": "v1.0",
-      "status": "planned",
-      "notes": ""
+      "version": "v0.10.5",
+      "status": "complete",
+      "notes": "Evidence model and isolated persistence implemented."
     },
     {
       "id": "D09",
       "title": "Agent Specification",
-      "version": "v1.0",
-      "status": "planned",
-      "notes": ""
+      "version": "v0.3+",
+      "status": "complete",
+      "notes": "Human-controlled AI assistance implemented."
     },
     {
       "id": "D10",
       "title": "UX and Design Specification",
-      "version": "v1.0",
-      "status": "planned",
-      "notes": ""
+      "version": "v0.10.5",
+      "status": "complete",
+      "notes": "UI/UX audit, product and design specification; independent acceptance pending."
     },
     {
       "id": "D11",
       "title": "Working Prototype",
-      "version": "v0.1",
-      "status": "in_progress",
-      "notes": "v0.1.0-beta.1 implemented and synthetic tested; v0.1 acceptance blocked."
+      "version": "v0.10.5",
+      "status": "complete",
+      "notes": "Controlled local UAT release committed to prototyping."
     },
     {
       "id": "D12",
       "title": "Integrated Test Pack",
-      "version": "v1.0",
-      "status": "in_progress",
-      "notes": "19/19 control tests and synthetic browser workflow passed; integrated pack outstanding."
+      "version": "v0.10.5",
+      "status": "complete",
+      "notes": "322 service tests, 21 API/integration tests and browser regression verified."
     },
     {
       "id": "D13",
       "title": "Pilot Assessment Report",
-      "version": "v1.0",
-      "status": "planned",
-      "notes": ""
+      "version": "v0.9",
+      "status": "in_progress",
+      "notes": "Synthetic Aurora acceptance recorded; independent private pilot outstanding."
     },
     {
       "id": "D14",
       "title": "Production Readiness Report",
-      "version": "v1.0",
-      "status": "planned",
-      "notes": ""
+      "version": "v0.9.5-readiness.1",
+      "status": "in_progress",
+      "notes": "Engineering report committed; operational gates outstanding, release locked."
     }
   ],
   "releases": [
     {
       "version": "v0.1",
       "title": "Evidence collection",
-      "status": "proposed",
+      "status": "approved",
       "features": [
         "Assessment creation",
         "Transformation scope definition",
@@ -557,130 +568,194 @@
         "Evidence collection checklist",
         "Document management"
       ],
-      "approval_gate": "Evidence coverage and usability"
+      "approval_gate": "Owner accepted synthetic candidate only; no production or real-client authorisation."
     },
     {
       "version": "v0.2",
       "title": "Evidence intelligence",
-      "status": "proposed",
+      "status": "approved",
       "features": [
         "Document extraction",
         "Evidence class E1–E4 and separate strength",
         "Mapping against 28 criteria",
         "Source traceability"
       ],
-      "approval_gate": "Extraction accuracy"
+      "approval_gate": "Owner accepted synthetic candidate only; no production or real-client authorisation."
     },
     {
       "version": "v0.3",
       "title": "Intelligent interviews",
-      "status": "proposed",
+      "status": "approved",
       "features": [
         "Stakeholder selection",
         "Persona-based questions",
         "Adaptive follow-ups",
         "Interview response capture"
       ],
-      "approval_gate": "Interview quality"
+      "approval_gate": "Owner accepted synthetic candidate only; no production or real-client authorisation."
     },
     {
       "version": "v0.4",
       "title": "Validation engine",
-      "status": "proposed",
+      "status": "approved",
       "features": [
         "Criterion validation",
         "Triangulation",
         "Contradiction handling",
         "Evidence sufficiency and scoring eligibility"
       ],
-      "approval_gate": "Validation accuracy"
+      "approval_gate": "Owner accepted synthetic candidate only; no production or real-client authorisation."
     },
     {
       "version": "v0.5",
       "title": "Assessment and scoring",
-      "status": "proposed",
+      "status": "approved",
       "features": [
         "Seven-dimension weighted score",
         "Radar and confidence gap",
         "Critical-risk warnings",
         "Benefits validation"
       ],
-      "approval_gate": "Scoring calibration"
+      "approval_gate": "Owner accepted synthetic candidate only; no production or real-client authorisation."
     },
     {
       "version": "v0.6",
       "title": "Executive decision support",
-      "status": "proposed",
+      "status": "approved",
       "features": [
         "Findings",
         "Recommendations",
         "Five TCI decision paths",
         "Executive report"
       ],
-      "approval_gate": "Executive usefulness"
+      "approval_gate": "Owner accepted synthetic candidate only; no production or real-client authorisation."
     },
     {
       "version": "v0.7",
       "title": "Longitudinal assessment",
-      "status": "proposed",
+      "status": "approved",
       "features": [
         "Assessment history",
         "Reassessment",
         "Progress and evidence changes"
       ],
-      "approval_gate": "Reassessment accuracy"
+      "approval_gate": "Owner accepted synthetic candidate only; no production or real-client authorisation."
     },
     {
       "version": "v0.9",
       "title": "Integrated pilot",
-      "status": "proposed",
+      "status": "approved",
       "features": [
         "Complete lifecycle",
         "Project Aurora pilot",
         "Scenario and UAT testing"
       ],
-      "approval_gate": "Pilot acceptance"
+      "approval_gate": "Owner accepted synthetic candidate only; no production or real-client authorisation."
+    },
+    {
+      "version": "v0.10.0–v0.10.2",
+      "title": "Simplified local UAT",
+      "status": "complete",
+      "features": [
+        "Guided evidence upload and review",
+        "Evidence-first draft scoring",
+        "Local model, OCR and isolated persistent workspaces"
+      ],
+      "approval_gate": "Synthetic local testing passed; independent private testers outstanding."
+    },
+    {
+      "version": "v0.10.5",
+      "title": "UI/UX audit remediation",
+      "status": "complete",
+      "features": [
+        "20 audit findings addressed",
+        "Prioritized action plans and preserved edits",
+        "322 service and 21 API/integration tests passed",
+        "Actual local OCR and AI benchmark passed"
+      ],
+      "approval_gate": "Controlled local UAT only; independent tester feedback and accessibility acceptance pending."
+    },
+    {
+      "version": "v0.10.6",
+      "title": "Independent UAT acceptance",
+      "status": "planned",
+      "features": [
+        "Independent tester feedback",
+        "Full accessibility acceptance",
+        "Private authenticated multi-user access",
+        "Concurrent inference assessment"
+      ],
+      "approval_gate": "Independent acceptance evidence required; no public application deployment."
     },
     {
       "version": "v1.0",
       "title": "Production release",
-      "status": "proposed",
+      "status": "blocked",
       "features": [
         "Authentication/authorisation",
         "Audit and IP protection",
         "Operational monitoring",
         "Release readiness"
       ],
-      "approval_gate": "Go-live approval"
+      "approval_gate": "Independent operational acceptance and explicit go-live approval; not authorised."
     }
   ],
   "approvals": [
     {
       "id": "APR-001",
-      "item": "Master Evidence Register v1.0",
+      "item": "Reconstructed register working baseline",
       "status": "approved",
       "date": "2026-11-26",
-      "basis": "User approval in conversation"
+      "basis": "TCI-MER-APR-002; working baseline only."
     },
     {
       "id": "APR-002",
-      "item": "Evidence Validation Specification v1.0",
-      "status": "not_ready",
-      "date": null,
-      "basis": "No deliverable verified"
+      "item": "Evidence validation and secure handling working baselines",
+      "status": "approved",
+      "date": "2026-11-26",
+      "basis": "TCI-EVS-SEH-APR-001; operational acceptance separate."
     },
     {
       "id": "APR-003",
-      "item": "Prototype architecture and first release",
-      "status": "not_ready",
+      "item": "Synthetic prototype v0.1–v0.7",
+      "status": "approved",
+      "date": "2026-11-27",
+      "basis": "Recorded RC2 and v0.2–v0.7 owner approvals, restricted scope."
+    },
+    {
+      "id": "APR-004",
+      "item": "Synthetic integrated Aurora and local architecture",
+      "status": "approved",
+      "date": "2026-11-27",
+      "basis": "v0.9 candidate and Option A local workstation approval."
+    },
+    {
+      "id": "APR-005",
+      "item": "v0.10.5 local UAT engineering completion",
+      "status": "complete",
+      "date": "2026-11-30",
+      "basis": "Verified release commit 28b7164; not independent acceptance."
+    },
+    {
+      "id": "APR-006",
+      "item": "Independent private UAT acceptance",
+      "status": "outstanding",
       "date": null,
-      "basis": "Beta.1 available for formative review; formal acceptance blocked on approved register and evidence handling."
+      "basis": "Independent tester feedback, accessibility and private access outstanding."
+    },
+    {
+      "id": "APR-007",
+      "item": "Production go-live",
+      "status": "blocked",
+      "date": null,
+      "basis": "Not authorised; operational gates remain closed."
     }
   ],
   "warnings": [
-    "Beta.1 source, acceptance record and test evidence are on the prototyping branch. Release gates remain closed.",
-    "This GitHub repository is public. Do not commit confidential assessment inputs, client evidence or proprietary source IP without an explicit publication decision.",
-    "Proposed releases and approval gates are not yet user-approved delivery commitments.",
-    "Pilot scoring is not a production-calibrated confidence assessment."
+    "Status reflects verified synthetic/UAT engineering evidence and recorded scoped owner approvals, not production maturity.",
+    "Application source changes remain on prototyping; this public page publishes programme status metadata only, not the application or evidence.",
+    "No client evidence, credentials, detailed methodology or private tester information is included in this tracker.",
+    "Pilot scores are provisional; complete canonical and production approval gates remain locked.",
+    "Independent tester feedback, accessibility acceptance, private access and operational security/calibration remain outstanding."
   ]
 }
