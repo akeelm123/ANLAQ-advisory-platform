@@ -1,0 +1,6 @@
+test_two_isolated_persistent_workspaces (test_cohort_parallel.CohortTests.test_two_isolated_persistent_workspaces) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 2.516s
+
+OK

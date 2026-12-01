@@ -10,7 +10,7 @@ Review every disagreement with a third independent reviewer or owner, confirm ex
 
 ## Independent usability (4.6)
 
-Use the existing v0.10.5 local UAT launcher with a new dedicated fictional instance; two separate testers may run on their own machines or separately on the owner workstation. Do not enable external network access yet. Testers should execute independently without coaching; document observed results. Use the provided fictional evidence pack only.
+Use start-dashboard-uat.command for a temporary fictional session or start-priority1-cohort.command for new dedicated persistent fictional slots; two separate testers may run on their own machines or separately on the owner workstation. Do not enable external network access yet. Testers should execute independently without coaching; document observed results. Use the provided fictional evidence pack only. Run build_priority1_uat_files.py to generate the ready-to-upload directory (already created on the owner Mac). The manifest identifies expected accept/refuse cases.
 
 | ID | Scenario | Acceptance observation |
 |---|---|---|

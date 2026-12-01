@@ -1,0 +1,1 @@
+PASS offline blind review, incomplete export refused, 1 gated anchor and 27 withheld fictional responses, export and restore, mobile reflow. Scripted only; no independent acceptance.
