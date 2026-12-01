@@ -1,0 +1,25 @@
+{
+  "scope": "Actual packaged two-slot fictional local rehearsal, not independent human pilot acceptance",
+  "packageManifestSha256": "e223bb25d7d413b495071c768a438fe53973e482e3ec209062f03139b14f6250",
+  "localModelReady": true,
+  "localOcrReady": true,
+  "slotAProposalSeconds": 41.295,
+  "slotBProposalSeconds": 48.72,
+  "slotBWorkspaceReadSaveSeconds": 0.004,
+  "slotBInteractiveWhileAInferred": true,
+  "overlappingModelRequestsObserved": true,
+  "candidateCounts": [
+    3,
+    3
+  ],
+  "availableAnchors": [
+    2,
+    2
+  ],
+  "isolatedSources": true,
+  "restartRecovery": true,
+  "oldSessionRejected": true,
+  "productionLocked": true,
+  "independentAcceptance": false,
+  "remoteTestersVerified": false
+}

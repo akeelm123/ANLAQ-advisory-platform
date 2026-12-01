@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-01",
+  "decision": "Owner explicitly instructed that the existing GitHub repository remain public until testing and rollout are completed.",
+  "scope": "Repository visibility only. No permission to upload client evidence, credentials, private participant records, machine evidence or real assessment data.",
+  "repositoryVisibility": "public_unchanged",
+  "sourceConfidentialityAccepted": false,
+  "futureAction": "Owner plans to make repository private after testing and rollout; confirm transition timing, public status-page continuity and prior public exposure implications.",
+  "productionAuthorised": false
+}

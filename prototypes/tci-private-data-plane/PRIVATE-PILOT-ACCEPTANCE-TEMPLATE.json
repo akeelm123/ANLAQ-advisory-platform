@@ -1,0 +1,17 @@
+{
+  "scope": "fictional local UAT only; complete and retain privately",
+  "candidate": "v0.10.7-private-preview",
+  "rehearsal": "v0.10.8",
+  "ownerDecision": "NOT RECORDED",
+  "participants": [],
+  "packageManifestSha256": "",
+  "independentCalibration": "NOT RECORDED",
+  "independentUat": "NOT RECORDED",
+  "accessibilityAcceptance": "NOT RECORDED",
+  "operationalSecurityAcceptance": "NOT RECORDED",
+  "issues": [],
+  "evidenceReferences": [],
+  "releaseApproval": "NOT RECORDED",
+  "realClientAuthorised": false,
+  "productionAuthorised": false
+}

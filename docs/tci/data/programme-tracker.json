@@ -154,7 +154,7 @@
       "status": "in_progress",
       "deliverable": "D07",
       "owner": "Implementation team",
-      "evidence": "Allowlisted fictional preview package and owner-only cohort manifest/lock implemented; private source custody and independent operational assurance outstanding.",
+      "evidence": "Owner explicitly deferred repository privacy transition until after testing and rollout; public visibility unchanged. Local distribution and access controls tested; independent operational assurance outstanding.",
       "github_issue": null,
       "updated_at": "2026-12-01"
     },
@@ -363,7 +363,7 @@
       "status": "in_progress",
       "deliverable": "D12",
       "owner": "Implementation team",
-      "evidence": "50 defensive service/API tests and standalone package browser/preflight passed; independent operational security and privacy acceptance outstanding.",
+      "evidence": "50 targeted defensive tests and 328 full service regression tests passed; encrypted source isolation, checkpoint and restart tested. Independent operational security and privacy acceptance outstanding.",
       "github_issue": null,
       "updated_at": "2026-12-01"
     },
@@ -396,7 +396,7 @@
       "status": "in_progress",
       "deliverable": "D11",
       "owner": "Implementation team",
-      "evidence": "Portable local preview package tested on owner workstation; suitable for named testers' separate local setups after approval and preflight. No central private remote access provisioned.",
+      "evidence": "Packaged local preview verified with two isolated concurrent workspaces and overlapping local model requests. Separate tester installations available; named external testers and central remote access not provisioned.",
       "github_issue": null,
       "updated_at": "2026-12-01"
     },
@@ -407,7 +407,7 @@
       "status": "in_progress",
       "deliverable": "v0.9",
       "owner": "Implementation team",
-      "evidence": "Synthetic v0.9 accepted; v0.10.5 local UAT implemented. Wider private pilot acceptance pending.",
+      "evidence": "v0.10.8 controlled fictional pilot rehearsal completed: full 328-test regression, simultaneous local workspace operation, recovery and production lock verified. Independent pilot closeout remains outstanding.",
       "github_issue": null,
       "updated_at": "2026-12-01"
     },
@@ -699,6 +699,18 @@
       "approval_gate": "Engineering preparation only; named testers and independent operational assurance outstanding."
     },
     {
+      "version": "v0.10.8",
+      "title": "Controlled pilot rehearsal",
+      "status": "complete",
+      "features": [
+        "Two concurrent isolated local assessment workspaces",
+        "Actual overlapping local inference requests",
+        "328 service regression tests passed",
+        "Persistent recovery and production lock verified"
+      ],
+      "approval_gate": "Engineering rehearsal only; named independent pilot participants and operational acceptance outstanding."
+    },
+    {
       "version": "v1.0",
       "title": "Production release",
       "status": "blocked",
@@ -767,6 +779,13 @@
       "status": "approved",
       "date": "2026-12-01",
       "basis": "Owner explicitly authorised Priority 2 progression; independent calibration/UAT remain deferred, not accepted."
+    },
+    {
+      "id": "APR-009",
+      "item": "Repository visibility deferral",
+      "status": "approved",
+      "date": "2026-12-01",
+      "basis": "Owner directed public repository to remain unchanged until testing and rollout complete. No confidential source or real-client processing assurance inferred."
     }
   ],
   "warnings": [
@@ -775,6 +794,7 @@
     "No client evidence, credentials, detailed methodology or private tester information is included in this tracker.",
     "Pilot scores are provisional; complete canonical and production approval gates remain locked.",
     "Independent tester feedback, accessibility acceptance, private access and operational security/calibration remain outstanding.",
-    "Priority 1 independent acceptance deferred by explicit owner override. Priority 2 fictional private preview engineering preparation underway. No real data or production release."
+    "Priority 1 independent acceptance deferred by explicit owner override. Priority 2 fictional private preview engineering preparation underway. No real data or production release.",
+    "Repository visibility remains public by owner decision until testing and rollout complete. No client data, secrets or completed private records permitted."
   ]
 }
