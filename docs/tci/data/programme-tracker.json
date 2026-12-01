@@ -341,7 +341,7 @@
       "status": "in_progress",
       "deliverable": "D12",
       "owner": "Implementation team",
-      "evidence": "19 targeted regression tests passed, including all 28 criteria x 9 withholding cases and independent canonical/persona arithmetic. Actual model repeatability diagnostic running; independent semantic calibration outstanding.",
+      "evidence": "19 targeted regression tests passed, including 252 individual withholding cases and independent canonical/persona arithmetic. Two actual fictional model runs completed: 26 jointly scored anchors agree exactly; one withholding disagreement requires human reconciliation. Independent semantic calibration outstanding.",
       "github_issue": null,
       "updated_at": "2026-12-01"
     },
