@@ -1,0 +1,311 @@
+{
+  "scope": "Two actual same-model fictional runs; repeatability only, not accuracy or human independent calibration",
+  "model": "gpt-oss:20b",
+  "modelDigest": "17052f91a42e97930aa6e28a6c6c06a983e6a58dbb00434885a0cf5313e376f7",
+  "runs": [
+    {
+      "criteria": {
+        "Q01": {
+          "anchor": 4,
+          "status": "model_candidate",
+          "referenceCount": 3
+        },
+        "Q02": {
+          "anchor": 4,
+          "status": "model_candidate",
+          "referenceCount": 3
+        },
+        "Q03": {
+          "anchor": 3,
+          "status": "model_candidate",
+          "referenceCount": 2
+        },
+        "Q04": {
+          "anchor": 3,
+          "status": "model_candidate",
+          "referenceCount": 3
+        },
+        "Q05": {
+          "anchor": 5,
+          "status": "model_candidate",
+          "referenceCount": 3
+        },
+        "Q06": {
+          "anchor": 3,
+          "status": "model_candidate",
+          "referenceCount": 3
+        },
+        "Q07": {
+          "anchor": 3,
+          "status": "model_candidate",
+          "referenceCount": 3
+        },
+        "Q08": {
+          "anchor": 4,
+          "status": "model_candidate",
+          "referenceCount": 3
+        },
+        "Q09": {
+          "anchor": 3,
+          "status": "model_candidate",
+          "referenceCount": 1
+        },
+        "Q10": {
+          "anchor": 3,
+          "status": "model_candidate",
+          "referenceCount": 2
+        },
+        "Q11": {
+          "anchor": 3,
+          "status": "model_candidate",
+          "referenceCount": 2
+        },
+        "Q12": {
+          "anchor": 3,
+          "status": "model_candidate",
+          "referenceCount": 3
+        },
+        "Q13": {
+          "anchor": 3,
+          "status": "model_candidate",
+          "referenceCount": 1
+        },
+        "Q14": {
+          "anchor": 3,
+          "status": "model_candidate",
+          "referenceCount": 1
+        },
+        "Q15": {
+          "anchor": null,
+          "status": "operating_evidence_review_required",
+          "referenceCount": 3
+        },
+        "Q16": {
+          "anchor": 3,
+          "status": "model_candidate",
+          "referenceCount": 3
+        },
+        "Q17": {
+          "anchor": 3,
+          "status": "model_candidate",
+          "referenceCount": 3
+        },
+        "Q18": {
+          "anchor": 3,
+          "status": "model_candidate",
+          "referenceCount": 2
+        },
+        "Q19": {
+          "anchor": 3,
+          "status": "model_candidate",
+          "referenceCount": 2
+        },
+        "Q20": {
+          "anchor": 3,
+          "status": "model_candidate",
+          "referenceCount": 3
+        },
+        "Q21": {
+          "anchor": 3,
+          "status": "model_candidate",
+          "referenceCount": 1
+        },
+        "Q22": {
+          "anchor": 3,
+          "status": "model_candidate",
+          "referenceCount": 2
+        },
+        "Q23": {
+          "anchor": 3,
+          "status": "model_candidate",
+          "referenceCount": 2
+        },
+        "Q24": {
+          "anchor": 3,
+          "status": "model_candidate",
+          "referenceCount": 1
+        },
+        "Q25": {
+          "anchor": 3,
+          "status": "model_candidate",
+          "referenceCount": 2
+        },
+        "Q26": {
+          "anchor": 3,
+          "status": "model_candidate",
+          "referenceCount": 3
+        },
+        "Q27": {
+          "anchor": 3,
+          "status": "model_candidate",
+          "referenceCount": 3
+        },
+        "Q28": {
+          "anchor": 3,
+          "status": "model_candidate",
+          "referenceCount": 3
+        }
+      },
+      "coveredWeight": 97.5,
+      "candidateCount": 27,
+      "durationSeconds": 358.76,
+      "productionLocked": true
+    },
+    {
+      "criteria": {
+        "Q01": {
+          "anchor": 4,
+          "status": "model_candidate",
+          "referenceCount": 3
+        },
+        "Q02": {
+          "anchor": 4,
+          "status": "model_candidate",
+          "referenceCount": 3
+        },
+        "Q03": {
+          "anchor": 3,
+          "status": "model_candidate",
+          "referenceCount": 2
+        },
+        "Q04": {
+          "anchor": 3,
+          "status": "model_candidate",
+          "referenceCount": 3
+        },
+        "Q05": {
+          "anchor": 5,
+          "status": "model_candidate",
+          "referenceCount": 3
+        },
+        "Q06": {
+          "anchor": 3,
+          "status": "model_candidate",
+          "referenceCount": 3
+        },
+        "Q07": {
+          "anchor": 3,
+          "status": "model_candidate",
+          "referenceCount": 3
+        },
+        "Q08": {
+          "anchor": 4,
+          "status": "model_candidate",
+          "referenceCount": 3
+        },
+        "Q09": {
+          "anchor": 3,
+          "status": "model_candidate",
+          "referenceCount": 1
+        },
+        "Q10": {
+          "anchor": 3,
+          "status": "model_candidate",
+          "referenceCount": 2
+        },
+        "Q11": {
+          "anchor": 3,
+          "status": "model_candidate",
+          "referenceCount": 2
+        },
+        "Q12": {
+          "anchor": 3,
+          "status": "model_candidate",
+          "referenceCount": 3
+        },
+        "Q13": {
+          "anchor": 3,
+          "status": "model_candidate",
+          "referenceCount": 1
+        },
+        "Q14": {
+          "anchor": 3,
+          "status": "model_candidate",
+          "referenceCount": 1
+        },
+        "Q15": {
+          "anchor": null,
+          "status": "operating_evidence_review_required",
+          "referenceCount": 3
+        },
+        "Q16": {
+          "anchor": 3,
+          "status": "model_candidate",
+          "referenceCount": 3
+        },
+        "Q17": {
+          "anchor": 3,
+          "status": "model_candidate",
+          "referenceCount": 3
+        },
+        "Q18": {
+          "anchor": 3,
+          "status": "model_candidate",
+          "referenceCount": 2
+        },
+        "Q19": {
+          "anchor": 3,
+          "status": "model_candidate",
+          "referenceCount": 2
+        },
+        "Q20": {
+          "anchor": 3,
+          "status": "model_candidate",
+          "referenceCount": 3
+        },
+        "Q21": {
+          "anchor": 3,
+          "status": "model_candidate",
+          "referenceCount": 1
+        },
+        "Q22": {
+          "anchor": 3,
+          "status": "model_candidate",
+          "referenceCount": 2
+        },
+        "Q23": {
+          "anchor": 3,
+          "status": "model_candidate",
+          "referenceCount": 2
+        },
+        "Q24": {
+          "anchor": 3,
+          "status": "model_candidate",
+          "referenceCount": 1
+        },
+        "Q25": {
+          "anchor": 3,
+          "status": "model_candidate",
+          "referenceCount": 2
+        },
+        "Q26": {
+          "anchor": 3,
+          "status": "model_candidate",
+          "referenceCount": 3
+        },
+        "Q27": {
+          "anchor": 3,
+          "status": "model_candidate",
+          "referenceCount": 3
+        },
+        "Q28": {
+          "anchor": null,
+          "status": "operating_evidence_review_required",
+          "referenceCount": 3
+        }
+      },
+      "coveredWeight": 94.5,
+      "candidateCount": 26,
+      "durationSeconds": 378.4,
+      "productionLocked": true
+    }
+  ],
+  "bothScored": 26,
+  "exactAnchorAgreement": 26,
+  "withinOneAnchor": 26,
+  "withholdDisagreement": 1,
+  "differentCriterionIds": [
+    "Q28"
+  ],
+  "independentAcceptance": false
+}

@@ -15,7 +15,8 @@
 - 19 targeted scoring/calibration regression tests passed; PRIORITY1-CALIBRATION-REGRESSION.txt.
 - Browser scenarios: offline form incomplete export rejection, all-28 scripted responses and restore; evidence real local OCR/PDF, compact plan, edits and CSV; scripted recovery and partial/full reviewed scoring; keyboard test initially timed out on pointer activation, then passed on explicit keyboard Space activation. No claim of VoiceOver or formal WCAG certification.
 - Existing v0.10.5 live model benchmark: 26/28 candidate criteria, 94.5% covered canonical weight, full canonical and reviewed results withheld. This is not validation of semantic correctness.
-- Repeatability diagnostic is a separate opt-in local-model test; no independent acceptance is inferred from its results.
+- Completed two actual local GPT-OSS 20B repeatability passes across all 28 criteria. Run 1: 27/28 (97.5% canonical weight). Run 2: 26/28 (94.5% canonical weight). All 26 jointly scored criteria agreed exactly; one withholding disagreement (Q28) requires human source/anchor reconciliation. Both passes retained production lock and no reviewed score. Repeatability is not semantic accuracy or human calibration. See PRIORITY1-MODEL-REPEATABILITY.json.
+- Dedicated fictional UAT inputs generated and tested: five accepted, two refused; local two-slot restart recovery passed again.
 
 ## Handoff
 
