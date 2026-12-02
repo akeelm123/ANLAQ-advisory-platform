@@ -264,9 +264,9 @@
       "status": "complete",
       "deliverable": "v0.5",
       "owner": "Implementation team",
-      "evidence": "Executive scorecard, profile and decision-focused dashboard tested for UAT.",
+      "evidence": "Executive overview shows assessment stage, evidence coverage, focus and priority actions. Direct links open the action plan and executive summary. Partial and complete fictional draft browser tests passed.",
       "github_issue": null,
-      "updated_at": "2026-12-01"
+      "updated_at": "2026-12-02"
     },
     {
       "id": "3.10",
@@ -709,6 +709,17 @@
         "Persistent recovery and production lock verified"
       ],
       "approval_gate": "Owner accepted automated fictional local pilot only; manual and independent operational acceptance not performed."
+    },
+    {
+      "version": "v0.10.9",
+      "title": "Executive assessment overview",
+      "status": "complete",
+      "features": [
+        "Assessment health and evidence coverage at a glance",
+        "Priority actions and one-click executive summary",
+        "Partial and complete draft browser checks"
+      ],
+      "approval_gate": "Fictional local UAT scope"
     },
     {
       "version": "v1.0",
