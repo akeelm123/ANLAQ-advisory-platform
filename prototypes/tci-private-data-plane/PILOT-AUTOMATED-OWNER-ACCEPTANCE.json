@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-02",
+  "candidateCommit": "c8d2e7862c87b6af73d93dfffb7e80931b726580",
+  "status": "owner_accepted_automated_fictional_local_pilot",
+  "basis": "Owner explicitly agreed to proceed using completed automated tests because manual testers are unavailable.",
+  "closedWorkItem": "5.3",
+  "scope": "Fictional local pilot only; no manual tester or independent acceptance recorded.",
+  "manualTesting": "not_performed",
+  "independentUatAccepted": false,
+  "operationalGatesAccepted": 0,
+  "operationalGatesRequired": 13,
+  "realClientAuthorised": false,
+  "productionAuthorised": false,
+  "externalAccessAuthorised": false,
+  "repositoryVisibility": "unchanged",
+  "evidence": {
+    "PILOT-COHORT-REHEARSAL.json": "d52de2f5e61455ae9073ff3834f474866d79f29971be73170e7e78a334834fc0",
+    "PILOT-REHEARSAL-SERVICE-RESULTS.txt": "f33450efe12cfb9a27fe0d12d48e9c1e83300aba602496aa016dd92dae8d850a",
+    "PILOT-CLOSEOUT-PRODUCTION-GATES.json": "ea941e73408ae5e468c02c0d9787e20ce2b10fc83073e440f5d05dcffd357bc9"
+  }
+}
