@@ -418,7 +418,7 @@
       "status": "blocked",
       "deliverable": "D14",
       "owner": "Implementation team",
-      "evidence": "Verified 0 of 13 operational gates accepted; production target not selected and release remains locked.",
+      "evidence": "Operational review opened for v0.10.9. Gate-by-gate evidence reviewed and 11 readiness checks passed. 0 of 13 operational gates accepted. Target selection and operational evidence remain outstanding.",
       "github_issue": null,
       "updated_at": "2026-12-02"
     },
