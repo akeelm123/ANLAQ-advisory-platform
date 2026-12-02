@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "programme": "ANLAQ TCI™",
-  "baseline_date": "2026-12-01",
+  "baseline_date": "2026-12-02",
   "source_of_truth": "Verified programme status from prototyping release 28b7164. Public status metadata only; operational and production gates remain separate.",
   "phases": [
     {
@@ -374,9 +374,9 @@
       "status": "in_progress",
       "deliverable": "D13",
       "owner": "Implementation team",
-      "evidence": "Owner verified blind review form works; independent user and screen-reader acceptance deferred for progression, not passed.",
+      "evidence": "Owner proceeded with automated fictional pilot evidence because manual testers were unavailable. Independent usability and accessibility acceptance not performed.",
       "github_issue": null,
-      "updated_at": "2026-12-01"
+      "updated_at": "2026-12-02"
     },
     {
       "id": "5.1",
@@ -404,12 +404,12 @@
       "id": "5.3",
       "title": "Pilot release",
       "phase": "phase-5",
-      "status": "in_progress",
+      "status": "complete",
       "deliverable": "v0.9",
       "owner": "Implementation team",
-      "evidence": "v0.10.8 controlled fictional pilot rehearsal completed: full 328-test regression, simultaneous local workspace operation, recovery and production lock verified. Independent pilot closeout remains outstanding.",
+      "evidence": "Owner accepted the automated fictional local pilot: 328 service tests and two-slot rehearsal. Manual testing not performed; no operational or production acceptance.",
       "github_issue": null,
-      "updated_at": "2026-12-01"
+      "updated_at": "2026-12-02"
     },
     {
       "id": "5.4",
@@ -418,9 +418,9 @@
       "status": "blocked",
       "deliverable": "D14",
       "owner": "Implementation team",
-      "evidence": "Production readiness engineering report exists; independent operational gates not accepted.",
+      "evidence": "Verified 0 of 13 operational gates accepted; production target not selected and release remains locked.",
       "github_issue": null,
-      "updated_at": "2026-12-01"
+      "updated_at": "2026-12-02"
     },
     {
       "id": "5.5",
@@ -708,7 +708,7 @@
         "328 service regression tests passed",
         "Persistent recovery and production lock verified"
       ],
-      "approval_gate": "Engineering rehearsal only; named independent pilot participants and operational acceptance outstanding."
+      "approval_gate": "Owner accepted automated fictional local pilot only; manual and independent operational acceptance not performed."
     },
     {
       "version": "v1.0",
@@ -786,6 +786,13 @@
       "status": "approved",
       "date": "2026-12-01",
       "basis": "Owner directed public repository to remain unchanged until testing and rollout complete. No confidential source or real-client processing assurance inferred."
+    },
+    {
+      "id": "APR-010",
+      "item": "Automated fictional local pilot closeout",
+      "status": "approved",
+      "date": "2026-12-02",
+      "basis": "Owner accepted completed automated evidence because manual testers were unavailable. No production or external access authorised."
     }
   ],
   "warnings": [
@@ -795,6 +802,7 @@
     "Pilot scores are provisional; complete canonical and production approval gates remain locked.",
     "Independent tester feedback, accessibility acceptance, private access and operational security/calibration remain outstanding.",
     "Priority 1 independent acceptance deferred by explicit owner override. Priority 2 fictional private preview engineering preparation underway. No real data or production release.",
-    "Repository visibility remains public by owner decision until testing and rollout complete. No client data, secrets or completed private records permitted."
+    "Repository visibility remains public by owner decision until testing and rollout complete. No client data, secrets or completed private records permitted.",
+    "Automated fictional pilot accepted; independent manual testing and operational readiness remain separate."
   ]
 }
