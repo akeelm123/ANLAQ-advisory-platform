@@ -12,10 +12,11 @@ if [[ -z "${TCI_INTERVIEW_SPEC:-}" && -f "INTERVIEW-SPEC-v0.3-preparation.json" 
 if [[ -z "${TCI_INTERVIEW_FIXTURES:-}" && -f "INTERVIEW-GOLDEN-FIXTURES.json" ]]; then export TCI_INTERVIEW_FIXTURES="$PWD/INTERVIEW-GOLDEN-FIXTURES.json"; fi
 ROOT="$BASE/ANLAQ-TCI-MVP1-data"
 echo "ANLAQ TCI™ MVP1 | Local fictional pilot"
-echo "Keep your vault passphrase and the initial tester credentials private."
+echo "Keep the initial assessor credentials private."
+KEY_FILE="$HOME/Library/Application Support/ANLAQ-TCI-MVP1-key/cohort.key"
 echo "Open a workspace URL shown below. Keep this Terminal window open while using MVP1."
-if [[ ! -e "$ROOT" && ! -L "$ROOT" ]]; then
-  exec "$PYTHON" cohort_launcher.py --data-dir "$ROOT" --initialize --slots 2 --confirm-synthetic
+if [[ ! -e "$ROOT/cohort.json" && ! -L "$ROOT/cohort.json" ]]; then
+  exec "$PYTHON" cohort_launcher.py --data-dir "$ROOT" --initialize --slots 2 --confirm-synthetic --local-key-file "$KEY_FILE"
 else
-  exec "$PYTHON" cohort_launcher.py --data-dir "$ROOT" --confirm-synthetic
+  exec "$PYTHON" cohort_launcher.py --data-dir "$ROOT" --confirm-synthetic --local-key-file "$KEY_FILE"
 fi

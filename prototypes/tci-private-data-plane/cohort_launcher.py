@@ -31,19 +31,48 @@ def read_manifest(path):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--data-dir",required=True);p.add_argument("--initialize",action="store_true");p.add_argument("--slots",type=int,choices=range(2,5),default=2);p.add_argument("--confirm-synthetic",action="store_true")
+    p.add_argument("--local-key-file",type=Path)
     a=p.parse_args()
     if not a.confirm_synthetic:p.error("Fictional data only")
     root=Path(a.data_dir).expanduser()
-    if a.initialize:root.mkdir(mode=0o700,parents=True,exist_ok=False)
-    if root.is_symlink() or root.stat().st_uid!=os.getuid() or root.stat().st_mode&0o077:raise ValueError("Use owner-only cohort folder")
-    manifest=root/"cohort.json"
-    master=getpass.getpass("Cohort owner passphrase: ")
-    if len(master)<16:raise ValueError("At least 16 characters required")
     if a.initialize:
-        if master!=getpass.getpass("Confirm passphrase: "):raise ValueError("Passphrases differ")
+        root.mkdir(mode=0o700,parents=True,exist_ok=True)
+    if root.is_symlink() or root.stat().st_uid!=os.getuid() or root.stat().st_mode&0o077:
+        p.error("Use owner-only cohort folder")
+    manifest=root/"cohort.json"
+    if a.initialize and any(root.iterdir()):
+        p.error("Initial setup requires an empty cohort folder")
+    if not a.initialize:
+        config=read_manifest(manifest)
+    if a.local_key_file:
+        from local_store import _private_file
+        key_file=a.local_key_file.expanduser()
+        key_dir=key_file.parent
+        key_dir.mkdir(mode=0o700,parents=True,exist_ok=True)
+        if key_dir.is_symlink() or key_dir.stat().st_uid!=os.getuid() or key_dir.stat().st_mode&0o077:
+            p.error("Use an owner-only key directory")
+        if a.initialize:
+            try:
+                fd=os.open(key_file,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
+            except FileExistsError:
+                pass
+            else:
+                with os.fdopen(fd,"w") as key:
+                    key.write(secrets.token_urlsafe(48))
+                    key.flush()
+                    os.fsync(key.fileno())
+        master=_private_file(key_file,128).decode("ascii")
+        if len(master)<32:
+            p.error("Local cohort key is invalid")
+    else:
+        master=getpass.getpass("Cohort owner passphrase: ")
+        if len(master)<16:
+            p.error("At least 16 characters required")
+        if a.initialize and master!=getpass.getpass("Confirm passphrase: "):
+            p.error("Passphrases differ")
+    if a.initialize:
         config={"salt":secrets.token_hex(32),"slots":[f"tester-{i:02d}" for i in range(1,a.slots+1)]}
         with os.fdopen(os.open(manifest,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600),"w") as f:json.dump(config,f)
-    else:config=read_manifest(manifest)
     lock=os.open(root/"cohort.lock",os.O_RDWR|os.O_CREAT|os.O_NOFOLLOW,0o600)
     try:
         st=os.fstat(lock)
