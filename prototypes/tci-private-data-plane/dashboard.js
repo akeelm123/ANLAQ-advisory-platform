@@ -7,7 +7,7 @@ $("dismiss-status").onclick=()=>status("");
 let dirty=false,saveTimer=null,saveSequence=Promise.resolve(),saving=false,changeSerial=0;
 function markDirty(){if(!state.loaded)return;dirty=true;changeSerial++;$("save-state").textContent="Unsaved changes";clearTimeout(saveTimer);saveTimer=setTimeout(()=>saveWorkspace().catch(e=>status("Could not save: "+e.message)),900);}
 window.addEventListener("beforeunload",e=>{if(dirty||saving){e.preventDefault();e.returnValue="";}});
-document.addEventListener("input",e=>{if(state.loaded&&e.target.closest("#work")&&!e.target.closest("#uploadform"))markDirty();});
+document.addEventListener("input",e=>{if(state.loaded&&e.target.closest("#work")&&!e.target.closest("#uploadform, #step6"))markDirty();});
 
 async function rawRequest(path,data,token=state.token){const headers={"Content-Type":"application/json"};if(token)headers.Authorization="Bearer "+token;const r=await fetch("/api/"+path,{method:data===undefined?"GET":"POST",headers,body:data===undefined?undefined:JSON.stringify(data)});const x=await r.json();return {r,x};}
 let pendingReauth=null;
@@ -15,8 +15,8 @@ function reauthenticate(){if(pendingReauth)return pendingReauth;const dialog=$("
 async function api(path,data){let {r,x}=await rawRequest(path,data);if(!r.ok&&path!=="login"&&path!=="logout"&&state.token&&state.username){let expired=r.status===401&&x.code==="SESSION_EXPIRED";if(!expired&&r.status===403&&x.error==="Access denied"){const probe=await rawRequest("methodology");expired=probe.r.status===401||probe.r.status===403;}if(expired){await reauthenticate();({r,x}=await rawRequest(path,data));}}if(!r.ok){const error=Error(x.error||"Request failed");error.httpStatus=r.status;throw error;}return x;}
 
 function invalidate(){state.result=null;state.actions=null;state.revision++;markDirty();}
-const titles=["Executive dashboard","Evidence collection","Stakeholder assessment","Assessment results","Action plan","Executive summary"];
-async function step(n,initial=false){if(state.loaded&&!initial){try{await saveWorkspace();}catch(e){status("Could not save progress: "+e.message);return;}}status("");state.page=n;$("lens-control").hidden=![0,5].includes(n);for(let i=0;i<=5;i++)$("step"+i).hidden=i!==n;$("page-title").textContent=titles[n];for(const b of document.querySelectorAll("nav [data-step]")){if(Number(b.dataset.step)===n)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");}if(n===3){try{await refresh();if(state.page===n)renderResults();}catch(e){status(e.message);}}if([0,4,5].includes(n)){try{await refresh();if(state.page===n)renderPage(n);}catch(e){status(e.message);}}window.scrollTo(0,0);if(!initial)$("page-title").focus({preventScroll:true});}
+const titles=["Executive dashboard","Evidence collection","Stakeholder assessment","Assessment results","Action plan","Executive summary","Users"];
+async function step(n,initial=false){if(state.loaded&&!initial){try{await saveWorkspace();}catch(e){status("Could not save progress: "+e.message);return;}}status("");state.page=n;$("lens-control").hidden=![0,5].includes(n);for(let i=0;i<=6;i++)$("step"+i).hidden=i!==n;$("page-title").textContent=titles[n];for(const b of document.querySelectorAll("nav [data-step]")){if(Number(b.dataset.step)===n)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");}if(n===3){try{await refresh();if(state.page===n)renderResults();}catch(e){status(e.message);}}if(n===6){try{await loadUsers();}catch(e){status(e.message);}}if([0,4,5].includes(n)){try{await refresh();if(state.page===n)renderPage(n);}catch(e){status(e.message);}}window.scrollTo(0,0);if(!initial)$("page-title").focus({preventScroll:true});}
 
 document.querySelectorAll("[data-step]").forEach(button=>button.addEventListener("click",()=>{
     if(button.closest(".overview-links")&&button.dataset.step==="4"){
@@ -25,7 +25,7 @@ document.querySelectorAll("[data-step]").forEach(button=>button.addEventListener
     }
     step(Number(button.dataset.step));
 }));
-$("loginform").addEventListener("submit",async e=>{e.preventDefault();try{const x=Object.fromEntries(new FormData(e.target));state.token=(await api("login",x)).token;state.username=x.username;state.method=await api("methodology");$("ai-draft").hidden=!state.method.modelEnabled;if(!state.method.modelEnabled)$("ai-note").textContent="Local AI is disabled in this session. Use the AI-enabled UAT launcher to generate evidence-based draft scores.";for(const n of ["Canonical TCI",...Object.keys(state.method.personaWeights)])$("persona").append(el("option",n));state.analysis=await api("analyze");const w=await api("workspace");state.answers=w.answers;state.evidenceViewed=w.evidenceViewed||[];state.mappingFlags=w.mappingFlags||[];state.reviews=w.reviews;state.edits=w.edits;state.snapshots=w.snapshots;$("snapshot-title").value=w.title;$("persona").value=w.persona;$("target").value=w.target??"";state.loaded=true;$("login-error").hidden=true;$("login").hidden=true;$("work").hidden=false;e.target.reset();for(const d of Object.keys(state.method.weights)){$("dimension").append(el("option",d));$("plan-dimension").append(el("option",d));}if(w.legacyPlanEditCount)status("Prior grouped action edits retained in the encrypted archive; the new criterion-level plan has separate editable tasks.");renderFiles();renderQuestions();step(0,true);status("");showEnvironment();}catch(err){$("login-error").hidden=false;$("login-error").textContent="Sign-in failed. Check your username and password and try again."; $("login-error").focus();}});
+$("loginform").addEventListener("submit",async e=>{e.preventDefault();try{const x=Object.fromEntries(new FormData(e.target));state.token=(await api("login",x)).token;state.username=x.username;state.method=await api("methodology");$("users-nav").hidden=!state.method.canManageUsers;$("ai-draft").hidden=!state.method.modelEnabled;if(!state.method.modelEnabled)$("ai-note").textContent="Local AI is disabled in this session. Use the AI-enabled UAT launcher to generate evidence-based draft scores.";for(const n of ["Canonical TCI",...Object.keys(state.method.personaWeights)])$("persona").append(el("option",n));state.analysis=await api("analyze");const w=await api("workspace");state.answers=w.answers;state.evidenceViewed=w.evidenceViewed||[];state.mappingFlags=w.mappingFlags||[];state.reviews=w.reviews;state.edits=w.edits;state.snapshots=w.snapshots;$("snapshot-title").value=w.title;$("persona").value=w.persona;$("target").value=w.target??"";state.loaded=true;$("login-error").hidden=true;$("login").hidden=true;$("work").hidden=false;e.target.reset();for(const d of Object.keys(state.method.weights)){$("dimension").append(el("option",d));$("plan-dimension").append(el("option",d));}if(w.legacyPlanEditCount)status("Prior grouped action edits retained in the encrypted archive; the new criterion-level plan has separate editable tasks.");renderFiles();renderQuestions();step(0,true);status("");showEnvironment();}catch(err){$("login-error").hidden=false;$("login-error").textContent="Sign-in failed. Check your username and password and try again."; $("login-error").focus();}});
 $("logout").onclick=async()=>{try{await saveWorkspace();await api("logout",{});dirty=false;location.reload();}catch(e){status("Sign-out paused: "+e.message+". Save your work and retry.");}};
 function encodeFile(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(",",2)[1]);reader.onerror=()=>reject(Error("Could not read "+file.name));reader.readAsDataURL(file);});}
 $("uploadform").addEventListener("submit",async e=>{e.preventDefault();const files=[...$("files").files],button=e.target.querySelector("button[type=submit]")||e.target.querySelector("button:last-child");button.disabled=true;$("files").disabled=true;for(const b of $("file-queue").querySelectorAll("button"))b.disabled=true;$("upload-progress").hidden=false;$("upload-meter").max=files.length;$("upload-meter").value=0;$("upload-outcomes").replaceChildren();let accepted=0,rejected=0,cancelled=false;failedFiles=[];$("retry-uploads").hidden=true;const known=new Set(state.analysis.files.map(f=>f.digest+"|"+(f.declaredRequests||[]).join(",")));try{for(const [i,file] of files.entries()){$("upload-progress-note").textContent="Processing "+(i+1)+" of "+files.length+" · "+file.name;try{queueState(i,"Extracting / mapping");if(file.size>(state.method.maxFileBytes||262144))throw Error("Exceeds the per-file limit.");const doc=await api("upload",{filename:file.name,content:await encodeFile(file),synthetic:$("fictional").checked});accepted++;queueState(i,"Extracted · mapping pending");$("upload-outcomes").append(el("p",file.name+" · accepted for format-only analysis","row"));}catch(err){if(err.message.includes("Sign-in cancelled")||[401,403].includes(err.httpStatus)){cancelled=true;status(err.message);break;}rejected++;failedFiles.push(file);queueState(i,"Requires attention");$("upload-outcomes").append(el("p",file.name+" · refused: "+err.message,"row"));}$("upload-meter").value=i+1;}if(accepted&&!cancelled){state.analysis=await api("analyze");const changed=state.analysis.files.some(f=>!known.has(f.digest+"|"+(f.declaredRequests||[]).join(",")));if(changed){state.reviews={};invalidate();}renderFiles();for(const [i,f] of files.entries())if(!failedFiles.includes(f))queueState(i,"Processed · review suggested links");await saveWorkspace();}if(cancelled){$("upload-progress-note").textContent=accepted+" accepted before pause · reselect or retry when ready";}else{$("upload-progress-note").textContent=accepted+" accepted · "+rejected+" refused";status(rejected?accepted+" files uploaded; review the individual refusals.":"Evidence mapped. Continue to interviews.");if(!rejected){e.target.reset();renderSelection();if(accepted)openWizard();}}}catch(err){status(err.message);}finally{button.disabled=false;$("files").disabled=false;for(const b of $("file-queue").querySelectorAll("button"))b.disabled=false;$("retry-uploads").hidden=!failedFiles.length;}});
@@ -142,3 +142,52 @@ $("flag-mapping").onclick=async()=>{const digest=state.analysis.files[wizardInde
 function showFlag(){const f=state.analysis.files[wizardIndex];const flagged=state.mappingFlags.includes(f.digest);$("mapping-flag").textContent=flagged?"Flagged for human review; candidate mapping is unchanged.":"";$("flag-mapping").textContent=flagged?"Remove review flag":"Flag mapping for review";}
 
 function reportDecision(){const box=$("report-decision"),r=state.result;box.replaceChildren(el("h3","Next executive decision"),el("p",r?.draftScore!=null?"Review the evidence and action owners; independent acceptance is pending.":r?.evidenceDraft?.assessedCriteria?"Resolve the remaining evidence and review gaps before treating the score as complete.":"Collect evidence and generate the preliminary draft before interpreting performance."));const a=state.actions?.[0];if(a)box.append(el("strong",a.action),el("small",a.horizon+" days · "+a.owner+" · "+a.priority));}
+
+
+async function loadUsers(){
+    const {users}=await api("users");
+    const rows=$("admin-users");
+    rows.replaceChildren();
+    for(const user of users){
+        const details=el("details");
+        details.append(el("summary",user.username+" · "+(user.role==="owner"?"Admin":"Assessor")));
+        const form=el("form");
+        const label=el("label","New password");
+        const input=el("input");
+        input.type="password";
+        input.autocomplete="new-password";
+        input.required=true;
+        input.minLength=12;
+        input.maxLength=256;
+        label.append(input);
+        const submit=el("button","Reset password");
+        form.append(label,submit);
+        form.onsubmit=async event=>{
+            event.preventDefault();
+            submit.disabled=true;
+            try{
+                await api("users/reset",{username:user.username,password:input.value});
+                form.reset();
+                if(user.username===state.username){dirty=false;location.reload();return;}
+                status("Password reset. Previous sessions signed out.");
+            }catch(error){status(error.message);}
+            finally{submit.disabled=false;}
+        };
+        details.append(form);
+        rows.append(details);
+    }
+}
+
+$("user-create").onsubmit=async event=>{
+    event.preventDefault();
+    const form=event.currentTarget;
+    const submit=form.querySelector("button");
+    submit.disabled=true;
+    try{
+        await api("users",Object.fromEntries(new FormData(form)));
+        form.reset();
+        await loadUsers();
+        status("User created.");
+    }catch(error){status(error.message);}
+    finally{submit.disabled=false;}
+};

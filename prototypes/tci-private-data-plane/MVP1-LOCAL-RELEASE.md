@@ -5,3 +5,9 @@
 Open start-mvp1.command in Terminal. First launch creates two isolated workspaces in ANLAQ-TCI-MVP1-data under Documents/TCI. Save the generated assessor credentials privately when displayed. Open a printed workspace URL and sign in. Restart with the same assessor credentials. The launcher reads a generated key from an owner-only file on this Mac. Retain the key separately from the vault for recovery. The launcher displays the current URLs on every start. Keep Terminal open during use. Use the dedicated launcher to reopen the existing MVP1 workspaces.
 
 The dashboard offers assessment health, priority actions and a direct executive summary. Local Ollama and OCR use the installed runtime. Format screening applies to dashboard intake. Use fictional evidence.
+
+## Admin access
+
+Stop MVP1 with Control+C in its original Terminal window. Open setup-mvp1-admin.command and enter a new 12-character or longer sign-in password when prompted. The setup launcher resets the original Admin in the first workspace and starts MVP1. Sign in as tester-01-owner. For the second workspace, run setup-mvp1-admin.command with tester-02 as its argument.
+
+Admins can use the full assessment workflow and open Users to create a workspace Admin or Assessor and reset passwords. Resets invalidate the account's existing sessions. Each workspace has its own accounts. The local vault key continues to unlock storage automatically on this Mac.

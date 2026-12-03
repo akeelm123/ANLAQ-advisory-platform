@@ -9,6 +9,9 @@ from simple_ai import propose
 from dashboard_logic import DashboardAssessment
 from dashboard_parser import MAX_DASHBOARD_BODY
 from narrative import model_digest, NarrativeUnavailable
+from local_account_admin import rotate_member_password
+from data_plane import ident, password_hash
+import sqlite3
 
 STATIC={"/":("simple.html","text/html; charset=utf-8"),"/simple.js":("simple.js","text/javascript; charset=utf-8"),"/simple.css":("simple.css","text/css; charset=utf-8"),"/logo.svg":("logo.svg","image/svg+xml")}
 DASHBOARD_STATIC={"/":("dashboard.html","text/html; charset=utf-8"),"/dashboard.js":("dashboard.js","text/javascript; charset=utf-8"),"/dashboard.css":("dashboard.css","text/css; charset=utf-8"),"/logo.svg":("logo.svg","image/svg+xml")}
@@ -28,9 +31,43 @@ class SimpleHandler(Handler):
             try:
                 token=self.token();self.dp._session_user(token)
             except Denied:return self.payload(401,{"error":"Your session has expired. Sign in again.","code":"SESSION_EXPIRED"})
-            actor=self.dp._actor(token,self.server.aid,{"assessor"});self.request_actor_id=actor["id"]
+            persistent=self.server.dashboard and hasattr(self.server,"workspace_store")
+            roles={"assessor","owner"} if persistent else {"assessor"}
+            actor=self.dp._actor(token,self.server.aid,roles)
+            self.request_actor_id=actor["id"]
+            can_manage=persistent and actor["role"]=="owner"
+            if self.path in ("/api/users","/api/users/reset"):
+                if not can_manage:raise Denied("Administrator access required")
+                if method=="GET" and self.path=="/api/users":
+                    rows=self.dp.db.execute("""SELECT u.username,m.role FROM users u
+                        JOIN membership m ON m.user_id=u.id
+                        WHERE m.assessment_id=? AND u.active=1 AND m.active=1
+                        AND m.role IN ('owner','assessor') ORDER BY u.username""",(self.server.aid,))
+                    return self.payload(200,{"users":[dict(row) for row in rows]})
+                if method=="POST" and self.path=="/api/users":
+                    role=data["role"]
+                    if role not in ("assessor","owner"):raise Invalid("Choose Admin or Assessor")
+                    try:
+                        with self.dp.db:
+                            username=data["username"]
+                            password=data["password"]
+                            if not isinstance(username,str) or not 1<=len(username.strip())<=80:
+                                raise Invalid("Enter a username of up to 80 characters")
+                            if not isinstance(password,str) or not 12<=len(password)<=256:
+                                raise Invalid("Use a password of 12–256 characters")
+                            user=ident()
+                            salt=secrets.token_bytes(16)
+                            self.dp.db.execute("INSERT INTO users(id,username,salt,password) VALUES (?,?,?,?)",
+                                               (user,username.strip(),salt,password_hash(password,salt)))
+                            self.dp.db.execute("INSERT INTO membership VALUES (?,?,?,1)",(self.server.aid,user,role))
+                            self.dp._audit(self.server.aid,actor["id"],"local account created",user)
+                    except sqlite3.IntegrityError as error:raise Invalid("Username already exists") from error
+                    return self.payload(201,{"ok":True})
+                if method=="POST" and self.path=="/api/users/reset":
+                    rotate_member_password(self.dp,token,self.server.aid,data["username"],data["password"],"Local admin password reset",True)
+                    return self.payload(200,{"ok":True})
             assessment=self.server.assessment
-            if method=="GET" and self.path=="/api/methodology":return self.payload(200,{**assessment.metadata(),"modelEnabled":self.server.model_enabled,"persistent":hasattr(self.server,"workspace_store")})
+            if method=="GET" and self.path=="/api/methodology":return self.payload(200,{**assessment.metadata(),"modelEnabled":self.server.model_enabled,"persistent":persistent,"canManageUsers":can_manage})
             if self.server.dashboard and method=="GET" and self.path=="/api/readiness":
                 ready=False
                 if self.server.model_enabled:

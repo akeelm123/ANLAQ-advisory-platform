@@ -55,3 +55,33 @@ class DashboardAPITests(unittest.TestCase):
                 self.assertEqual(w.assessment.workspace_view()["title"],workspace["title"])
                 self.assertEqual(len(w.assessment.workspace_view()["snapshots"]),1)
                 self.assertEqual(w.assessment.source(doc["digest"])["digest"],doc["digest"])
+
+    def test_admin_users_and_password_reset_survive_restart(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)/"vault"
+            secret=secrets.token_urlsafe(24)
+            accounts={role:(role,secrets.token_urlsafe(24)) for role in ROLES}
+            new_password=secrets.token_urlsafe(24)
+            with LocalStore(root,REGISTER,SPEC) as store:
+                aid=store.initialize(secret,accounts)
+                workspace=DashboardWorkspaceStore(store,aid,initialize=True)
+                with self.run_server(workspace) as server:
+                    def login(user,password):
+                        return self.request(server,"/api/login",{"username":user,"password":password})
+                    admin=login(*accounts["owner"])[1]["token"]
+                    assessor=login(*accounts["assessor"])[1]["token"]
+                    self.assertTrue(self.request(server,"/api/methodology",token=admin)[1]["canManageUsers"])
+                    self.assertEqual(self.request(server,"/api/workspace",token=admin)[0],200)
+                    self.assertEqual(self.request(server,"/api/calculate",{"rows":{},"interviews":{}},admin)[0],200)
+                    self.assertEqual(self.request(server,"/api/users",token=assessor)[0],403)
+                    create={"username":"second-admin","password":secrets.token_urlsafe(24),"role":"owner"}
+                    self.assertEqual(self.request(server,"/api/users",create,assessor)[0],403)
+                    self.assertEqual(self.request(server,"/api/users",create,admin)[0],201)
+                    self.assertEqual(self.request(server,"/api/users",create,admin)[0],400)
+                    second=login(create["username"],create["password"])[1]["token"]
+                    self.assertTrue(self.request(server,"/api/methodology",token=second)[1]["canManageUsers"])
+                    self.assertEqual(self.request(server,"/api/users/reset",{"username":"second-admin","password":new_password},admin)[0],200)
+                    self.assertEqual(self.request(server,"/api/workspace",token=second)[0],401)
+            with LocalStore(root,REGISTER,SPEC) as store:
+                dp=store.unlock(secret)
+                self.assertEqual(dp._actor(dp.login("second-admin",new_password),aid,{"owner"})["role"],"owner")

@@ -2,7 +2,7 @@
 import argparse, hashlib, json, os, shutil, stat
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
-MODULES="""action_playbook aurora_pilot cohort_launcher cohort_worker dashboard_classification dashboard_logic dashboard_parser dashboard_parser_worker dashboard_persistent dashboard_quality data_plane document_parser evidence_matching executive extraction intake_assurance interview_ai interviews local_machine_check local_ocr local_pilot local_store narrative parser_worker pilot_storage reassessment scoring serve simple_ai simple_preview simple_scoring validation_demo validation_workflow verify_runtime private_preview_preflight""".split()
+MODULES="""action_playbook aurora_pilot cohort_launcher cohort_worker dashboard_classification dashboard_logic dashboard_parser dashboard_parser_worker dashboard_persistent dashboard_quality data_plane document_parser evidence_matching executive extraction intake_assurance interview_ai interviews local_account_admin local_machine_check local_ocr local_pilot local_store narrative parser_worker pilot_storage reassessment scoring serve simple_ai simple_preview simple_scoring validation_demo validation_workflow verify_runtime private_preview_preflight""".split()
 ASSETS="""dashboard.html dashboard.css dashboard.js logo.svg extraction-schema.json INTERVIEW-SPEC-v0.3-preparation.json INTERVIEW-GOLDEN-FIXTURES.json narrative-fixtures.json requirements-tested-lock.txt PRIVATE-PREVIEW-START.md start-private-preview.command""".split()
 REGISTER_HASH="f402011665fa4abd6405cc6c67384b4182564cc5e974761079c1588488420559"
 SPEC_HASH="8d4e730b5ed3cf38fdb4dcd896fa21bc14bf38689babc24159a460980099b00c"

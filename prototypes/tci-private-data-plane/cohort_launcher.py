@@ -32,7 +32,9 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--data-dir",required=True);p.add_argument("--initialize",action="store_true");p.add_argument("--slots",type=int,choices=range(2,5),default=2);p.add_argument("--confirm-synthetic",action="store_true")
     p.add_argument("--local-key-file",type=Path)
+    p.add_argument("--reset-admin",choices=[f"tester-{i:02d}" for i in range(1,5)])
     a=p.parse_args()
+    if a.reset_admin and a.initialize:p.error("Admin recovery requires an existing workspace")
     if not a.confirm_synthetic:p.error("Fictional data only")
     root=Path(a.data_dir).expanduser()
     if a.initialize:
@@ -78,7 +80,37 @@ def main():
         st=os.fstat(lock)
         if not stat.S_ISREG(st.st_mode) or st.st_uid!=os.getuid() or st.st_mode&0o077:raise ValueError("Owner-only cohort lock required")
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    except BlockingIOError:
+        os.close(lock)
+        p.error("Stop MVP1 in its original Terminal window before continuing")
     except BaseException:os.close(lock);raise
+    if a.reset_admin:
+        try:
+            from local_pilot import prompt_secret
+            from local_store import LocalStore
+            from serve import REGISTER,SPEC
+            from data_plane import password_hash
+            slot=a.reset_admin
+            if slot not in config["slots"]:p.error("Workspace not found")
+            with LocalStore(root/slot,REGISTER,SPEC) as store:
+                dp=store.unlock(derive(master,config["salt"],slot))
+                users=dp.db.execute("""SELECT u.id,u.username,m.assessment_id FROM users u
+                    JOIN membership m ON m.user_id=u.id WHERE m.role='owner'
+                    AND m.active=1 AND u.active=1 AND u.username=?""",(slot+"-owner",)).fetchall()
+                if len(users)!=1:p.error("Original admin account unavailable")
+                user=users[0]
+                password=prompt_secret("New MVP1 admin password")
+                if len(password)>256:p.error("Password must be 12–256 characters")
+                salt=secrets.token_bytes(16)
+                with dp.db:
+                    dp.db.execute("UPDATE users SET salt=?,password=? WHERE id=?",(salt,password_hash(password,salt),user["id"]))
+                    dp.db.execute("DELETE FROM sessions WHERE user_id=?",(user["id"],))
+                    dp._audit(user["assessment_id"],user["id"],"local admin password recovered",user["id"])
+                store.checkpoint()
+                print("Admin username:",user["username"],flush=True)
+        finally:
+            os.close(lock)
+        return
     running=[]
     signal.signal(signal.SIGTERM,lambda *_:sys.exit(0))
     try:
