@@ -1,0 +1,7 @@
+# MVP1 local release
+
+3 December 2026. The owner selected this Mac for the initial MVP1 rollout. The candidate uses the v0.10.9 executive overview and the encrypted local cohort launcher. The approved use is fictional pilot evidence. The operating scope is this Mac and its loopback interface. Operational readiness remains separately gated.
+
+Open start-mvp1.command in Terminal. First launch prompts for an owner passphrase and creates two isolated workspaces in ANLAQ-TCI-MVP1-data under Documents/TCI. Save the generated assessor credentials privately when displayed. Open a printed workspace URL and sign in. Restart with the same owner passphrase and assessor credentials. The launcher displays the current URLs on every start. Keep Terminal open during use. Use the dedicated launcher to reopen the existing MVP1 workspaces.
+
+The dashboard offers assessment health, priority actions and a direct executive summary. Local Ollama and OCR use the installed runtime. Format screening applies to dashboard intake. Use fictional evidence.
