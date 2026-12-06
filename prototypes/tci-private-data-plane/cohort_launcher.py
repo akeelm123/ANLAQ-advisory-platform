@@ -28,6 +28,19 @@ def read_manifest(path):
     if set(config)!={"salt","slots"} or not isinstance(salt,str) or len(salt)!=64 or len(bytes.fromhex(salt))!=32 or not isinstance(slots,list) or not 2<=len(slots)<=4 or slots!=[f"tester-{i:02d}" for i in range(1,len(slots)+1)]:raise ValueError("Invalid cohort manifest")
     return config
 
+def prompt_admin_password():
+    print("Use 12–256 characters. Terminal hides what you type. Press Control+C to cancel.",flush=True)
+    while True:
+        password=getpass.getpass("New MVP1 admin password: ")
+        if not 12<=len(password)<=256:
+            print("Password must be 12–256 characters. Try again.",flush=True)
+            continue
+        if password!=getpass.getpass("Confirm new MVP1 admin password: "):
+            print("The passwords did not match. Enter the new password again.",flush=True)
+            continue
+        return password
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--data-dir",required=True);p.add_argument("--initialize",action="store_true");p.add_argument("--slots",type=int,choices=range(2,5),default=2);p.add_argument("--confirm-synthetic",action="store_true")
@@ -86,7 +99,6 @@ def main():
     except BaseException:os.close(lock);raise
     if a.reset_admin:
         try:
-            from local_pilot import prompt_secret
             from local_store import LocalStore
             from serve import REGISTER,SPEC
             from data_plane import password_hash
@@ -99,8 +111,7 @@ def main():
                     AND m.active=1 AND u.active=1 AND u.username=?""",(slot+"-owner",)).fetchall()
                 if len(users)!=1:p.error("Original admin account unavailable")
                 user=users[0]
-                password=prompt_secret("New MVP1 admin password")
-                if len(password)>256:p.error("Password must be 12–256 characters")
+                password=prompt_admin_password()
                 salt=secrets.token_bytes(16)
                 with dp.db:
                     dp.db.execute("UPDATE users SET salt=?,password=? WHERE id=?",(salt,password_hash(password,salt),user["id"]))
@@ -108,6 +119,9 @@ def main():
                     dp._audit(user["assessment_id"],user["id"],"local admin password recovered",user["id"])
                 store.checkpoint()
                 print("Admin username:",user["username"],flush=True)
+        except (KeyboardInterrupt,EOFError):
+            print("\nAdmin setup cancelled.",file=sys.stderr)
+            raise SystemExit(1) from None
         finally:
             os.close(lock)
         return
