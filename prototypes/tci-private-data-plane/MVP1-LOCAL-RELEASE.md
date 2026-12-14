@@ -8,6 +8,6 @@ The dashboard offers assessment health, priority actions and a direct executive 
 
 ## Admin access
 
-Stop MVP1 with Control+C in its original Terminal window. Open setup-mvp1-admin.command and enter a new 12-character or longer sign-in password when prompted. The setup launcher resets the original Admin in the first workspace and starts MVP1. Sign in as tester-01-owner. For the second workspace, run setup-mvp1-admin.command with tester-02 as its argument.
+Stop MVP1 with Control+C in its original Terminal window. Open setup-mvp1-admin.command and press Return at both password prompts for blank-password testing, or enter and confirm a password of 12–256 characters. Run Admin Setup again to restore password protection. The setup launcher resets the original Admin in the first workspace and starts MVP1. Sign in as tester-01-owner. For the second workspace, run setup-mvp1-admin.command with tester-02 as its argument.
 
 Admins can use the full assessment workflow and open Users to create a workspace Admin or Assessor and reset passwords. Resets invalidate the account's existing sessions. Each workspace has its own accounts. The local vault key continues to unlock storage automatically on this Mac.

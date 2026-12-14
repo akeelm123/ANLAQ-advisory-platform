@@ -29,11 +29,11 @@ def read_manifest(path):
     return config
 
 def prompt_admin_password():
-    print("Use 12–256 characters. Terminal hides what you type. Press Control+C to cancel.",flush=True)
+    print("Press Return twice for a blank test password, or enter 12–256 characters. Terminal hides what you type. Press Control+C to cancel.",flush=True)
     while True:
         password=getpass.getpass("New MVP1 admin password: ")
-        if not 12<=len(password)<=256:
-            print("Password must be 12–256 characters. Try again.",flush=True)
+        if password and not 12<=len(password)<=256:
+            print("Leave the password blank or use 12–256 characters. Try again.",flush=True)
             continue
         if password!=getpass.getpass("Confirm new MVP1 admin password: "):
             print("The passwords did not match. Enter the new password again.",flush=True)
